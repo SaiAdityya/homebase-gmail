@@ -153,7 +153,7 @@
   /* ===== Gmail flat inbox ===== */
   #listWrap {
     position: relative;
-    margin: 0 8px;
+    margin: 0;
   }
   .inbox-title {
     height: 47px; padding: 24px 14px 0 11px; background: var(--surface);
@@ -173,7 +173,7 @@
     background: var(--surface-lowest);
     border-radius: 0;
     margin: 0;
-    padding: 12.6667px 8px 0 24px;
+    padding: 12.6667px 0 0 24px;
     min-height: 76.6667px;
     height: 76.6667px;
     display: flex; gap: 16px;
@@ -199,7 +199,7 @@
   .card.unread .from { font-weight: 600; color: #e3e3e3; }
   .time { font-size: 10px; color: var(--on-surface-variant); flex-shrink:0; font-weight: 400; line-height: 16px; white-space: nowrap; }
   .card.unread .time { color: var(--on-surface-variant); font-weight: 400; }
-  .star { flex:0 0 20px; width: 20px; height: 20px; color: #8e918f; padding: 0; margin: 0 -2px 0 0;
+  .star { flex:0 0 20px; width: 20px; height: 20px; color: #8e918f; padding: 0; margin: 0 14px 0 0;
     display: grid; place-items: center; border-radius: 50%; position: relative; z-index: 2; }
   .star::before { content:""; position:absolute; inset:-11px; }
   .star svg { width: 18px; height: 18px; display:block; pointer-events:none; }
@@ -251,22 +251,22 @@
   }
   @media (prefers-color-scheme: dark) { .navitem .badge { color:#083f98; } }
 
-  .reminder-pill {
-    position: fixed; left: 80px; bottom: calc(env(safe-area-inset-bottom) + 98px); z-index: 31;
-    width: 143px; height: 30px; padding: 0 8px 0 10px; border-radius: 10px;
-    background: #004a77; color: #c2e7ff; display: flex; align-items: center; gap: 5px;
-    font-size: 10px; font-weight: 400; white-space: nowrap; letter-spacing: -.15px;
-  }
-  .reminder-pill svg { flex-shrink: 0; width: 12px; height: 12px; }
-  .fab { position:fixed; left: 241px; right: auto; bottom: calc(env(safe-area-inset-bottom) + 98px); z-index:31;
-    width: 127px; height: 30px; padding: 0 10px; border-radius: 10px;
+  .fab {
+    position: fixed;
+    right: 24px; left: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 96px);
+    z-index: 31;
+    width: 122px; height: 56px;
+    padding: 0 16px;
+    border-radius: 16px;
     background: #083f98; color: #d3e3fd;
-    display: flex; align-items:center; justify-content:center; gap: 6px;
-    font-size: 12px; font-weight: 400; letter-spacing: 0;
-    box-shadow: none; transition: transform .12s, border-radius .2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 14px; font-weight: 500; letter-spacing: 0;
+    box-shadow: none;
+    transition: transform .12s, border-radius .2s;
   }
-  .fab svg { width: 12px; height: 12px; }
-  .fab:active { transform: scale(.95); border-radius: 10px; }
+  .fab svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .fab:active { transform: scale(.97); }
 
   /* ===== Detail view ===== */
   .view { position:fixed; inset:0; background: var(--surface); z-index:50; display:flex; flex-direction:column;
@@ -480,11 +480,6 @@
       <div id="list"></div>
     </div>
   </div>
-
-  <button class="reminder-pill" id="reminderBtn">
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 0-5 5c0 5-2 6-2 6h14s-2-1-2-6a5 5 0 0 0-5-5Z"></path><path d="M10 18a2 2 0 0 0 4 0"></path></svg>
-    <span>Remind me on Thu, 24 Dec</span>
-  </button>
 
   <div class="navbar">
     <button class="navitem active" id="tabMail">
@@ -878,7 +873,6 @@
   $("tabMail").onclick = function(){ closeDetail(); $("app").scrollTo({top:0, behavior:"smooth"}); };
   $("tabChat").onclick = function(){ toast("Google Chat"); };
   $("tabMeet").onclick = function(){ toast("Google Meet"); };
-  $("reminderBtn").onclick = function(){ toast("Reminder set for Thu, 24 Dec"); };
   $("search").addEventListener("input", function(e){ query=e.target.value.trim(); renderList(); });
 
   // The app bar scrolls away with #app. Keep the legacy pull-to-refresh node
