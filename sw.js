@@ -1,4 +1,4 @@
-const CACHE = "gmail-m3-v3";
+const CACHE = "gmail-m3-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -9,7 +9,14 @@ const ASSETS = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./icons/favicon-32.png",
-  "./icons/profile-avatar.png"
+  "./icons/profile-avatar.png",
+  "./icons/senders/pat.png",
+  "./icons/senders/dean.png",
+  "./icons/senders/coordinator.png",
+  "./icons/senders/noreply.png",
+  "./icons/senders/international.png",
+  "./icons/senders/aws.png",
+  "./icons/senders/iiec.png"
 ];
 
 self.addEventListener("install", (event) => {
