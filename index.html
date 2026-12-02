@@ -196,7 +196,9 @@
     display:grid; place-items:center; color:#fff; font-weight:500; font-size:16px;
     letter-spacing:.2px; overflow: hidden; background: #333; }
   .card .disc { margin-top: 0; }
-  .disc img { width: 40px; height: 40px; object-fit: cover; display: block; border-radius: 50%; }
+  .disc img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover;
+    display: block; border-radius: 50%; }
+  .mhead .disc img { width: 40px; height: 40px; }
   .cbody { flex:1; min-width:0; position: relative; padding-right: 0; }
   .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; padding-right: 17px; }
   .tcount { font-size: 11px; color: var(--on-surface-variant); margin-left: 5px; flex-shrink: 0; }
@@ -352,8 +354,10 @@
   .drow .val .e { margin-top: 2px; }
   .enc { display:flex; gap: 12px; margin-top: 18px; }
   .enc .lock { width: 44px; flex-shrink:0; display:flex; justify-content:flex-start; }
-  .enc .txt { font-size: 13.5px; color: var(--on-surface); line-height: 1.5; }
-  .enc .txt a { display:inline-block; margin-top: 6px; color: #a8c7fa; text-decoration:none; }
+  .enc { align-items: flex-start; }
+  .enc .txt { font-size: 13.5px; color: var(--on-surface); line-height: 1.55; }
+  .enc .txt span { display: block; }
+  .enc .txt a { display: block; margin-top: 1px; color: #a8c7fa; text-decoration: none; }
 
   #detailBody .content { font-size: 15px; line-height: 1.62; color: var(--on-surface);
     white-space: pre-wrap; overflow-wrap: anywhere;
@@ -811,6 +815,9 @@
 
   var $ = function(id){ return document.getElementById(id); };
   function colorFor(s){ var h=0; for (var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return COLORS[h%COLORS.length]; }
+  /* Gmail's own avatar palette, so letter avatars match the real app */
+  var GMAIL_AV = { "me": "#8d6e63", "B S Chandana": "#c13a68" };
+  function avatarColor(s){ return GMAIL_AV[s] || colorFor(s); }
   function initials(s){ var w=s.replace(/[^a-zA-Z ]/g,"").trim().split(/\s+/); return ((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase(); }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},1900); }
@@ -868,7 +875,7 @@
     }
     $("list").innerHTML = mails.map(function(m){
       return '<div class="card'+(m.unread?" unread":"")+((m.attach||m.tag)?" has-meta":"")+'" data-id="'+m.id+'">'+
-        '<div class="disc" style="background:'+colorFor(m.from)+'">'+(m.avatar?'<img src="'+esc(m.avatar)+'" alt="">':initials(m.from))+'</div>'+
+        '<div class="disc" style="background:'+avatarColor(m.from)+'">'+(m.avatar?'<img src="'+esc(m.avatar)+'" alt="">':initials(m.from))+'</div>'+
         '<div class="cbody">'+
           '<div class="crow1"><div class="from">'+esc(m.from)+(m.count?'<span class="tcount">'+m.count+'</span>':'')+'</div>'+
             '<div class="time">'+esc(m.time)+'</div>'+
@@ -1031,7 +1038,7 @@
     if (cc) rows += '<div class="drow"><div class="lbl">cc</div><div class="val">'+cc+'</div></div>';
     if (msg.date) rows += '<div class="drow"><div class="lbl">Date</div><div class="val"><span class="e">'+esc(msg.date)+'</span></div></div>';
     rows += '<div class="enc"><div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5.5A1.5 1.5 0 0 0 4 10.5v9A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 18.5 9H17Zm-8 0V7a3 3 0 0 1 6 0v2H9Z"></path></svg></div>'+
-      '<div class="txt">Standard encryption (TLS)<a href="https://support.google.com/mail/answer/6337426" target="_blank" rel="noopener">Learn more</a></div></div>';
+      '<div class="txt"><span>Standard encryption (TLS)</span><a href="https://support.google.com/mail/answer/6337426" target="_blank" rel="noopener">Learn more</a></div></div>';
     return '<div class="mdetails">'+rows+'</div>';
   }
 
@@ -1041,7 +1048,7 @@
     var html = '';
     html += '<div class="msg'+(open?' expanded':'')+'" data-msg="'+idx+'">';
     html += '<div class="mhead">';
-    html += '<div class="disc" style="background:'+colorFor(msg.from)+'">'+(msg.avatar?'<img src="'+esc(msg.avatar)+'" alt="">':initials(msg.from))+'</div>';
+    html += '<div class="disc" style="background:'+avatarColor(msg.from)+'">'+(msg.avatar?'<img src="'+esc(msg.avatar)+'" alt="">':initials(msg.from))+'</div>';
     html += '<div class="meta"><div class="nm"><span class="sender">'+esc(msg.from)+'</span>'+
             '<span class="time">'+esc(msg.time||msg.date||"")+'</span></div></div>';
     html += '<div class="mact">'+
@@ -1066,7 +1073,8 @@
             '<span class="nm">'+esc(a.name)+'</span></button>';
         }).join("")+'</div></div>';
     }
-    if (m.attach && idx === total-1 && !(msg.attachments && msg.attachments.length)){
+    var anyThreadAttach = (m.thread || []).some(function(x){ return x.attachments && x.attachments.length; });
+    if (m.attach && idx === total-1 && !anyThreadAttach && !(msg.attachments && msg.attachments.length)){
       html += '<div class="dattach"><div class="fi">PDF</div><div>'+esc(m.attach)+
         '<div style="font-size:12px;color:var(--on-surface-variant);font-weight:400;margin-top:2px">Tap to preview</div></div></div>';
     }
@@ -1245,7 +1253,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v20";
+  var BUILD = "gmail-m3-v21";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
