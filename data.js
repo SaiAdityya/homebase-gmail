@@ -75,7 +75,8 @@ PAT VIT-AP`
 
   /* 2 — Winter semester commencement thread */
   {
-    from: "Dean Academics",
+    from: "Dean, AssoDeanAcad",
+    count: 3,
     subj: "Commencement of Winter Semester 2026-27 Classes for Seniors and Freshers.",
     prev: "Dear Students and Faculty Members, Only theory classes scheduled in AB1 and AB2 will go online. Labs will be conducted offline only.",
     time: "10:49 AM",
@@ -166,7 +167,7 @@ Please make a note of it`
 
   /* 3 — Social media / YouTube livestream */
   {
-    from: "Coordinator Social Media Com.",
+    from: "Coordinator Social Media Committee",
     subj: "YouTube Livestream - Inaugural Session of VIT-AP University",
     prev: "Dear All, Greetings! The inaugural session of VIT-AP University will be livestreamed on our official YouTube channel.",
     time: "10:14 AM",

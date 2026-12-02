@@ -1,4 +1,4 @@
-const CACHE = "gmail-m3-v10";
+const CACHE = "gmail-m3-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "./icons/icon-maskable-512.png",
   "./icons/favicon-32.png",
   "./icons/profile-avatar.png",
+  "./icons/profile-avatar-plain.png",
   "./icons/senders/pat.png",
   "./icons/senders/dean.png",
   "./icons/senders/coordinator.png",

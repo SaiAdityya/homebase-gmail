@@ -103,10 +103,10 @@
 
   /* ===== Top app bar (scrolls with the inbox) ===== */
   .appbar {
-    /* On a Home Screen app env(safe-area-inset-top) is already ~47px.
-       Adding a second 55px header offset creates the blank band. Keep the
-       Gmail reference's 55px top rhythm, while still clearing taller notches. */
-    padding: max(55px, calc(env(safe-area-inset-top) + 8px)) 16px 8px;
+    /* In a Home Screen web app env(safe-area-inset-top) already covers the
+       status bar, so the search pill sits straight under it with Gmail's
+       8px rhythm instead of leaving a blank band. */
+    padding: calc(env(safe-area-inset-top) + 8px) 16px 8px;
     background: var(--surface);
     display: flex; align-items: center;
     position: relative; z-index: 20;
@@ -114,7 +114,7 @@
   .searchpill {
     flex: 1; min-width: 0; height: 56px; display: flex; align-items: center; gap: 9px;
     background: var(--search-bg); border-radius: 28px;
-    padding: 0 6px 0 7px;
+    padding: 0 8px 0 8px;
   }
   .hamburger {
     width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
@@ -136,8 +136,8 @@
   }
   button.avatar { padding: 0; }
   .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-  .appbar .avatar { width: 30px; height: 30px; margin: 0 5px 0 4px; border: 0; transition: transform .12s; background: #8d6e63; }
-  .appbar .avatar::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
+  .appbar .avatar { width: 28px; height: 28px; margin: 0 0 0 2px; border: 0; transition: transform .12s; background: #896e65; }
+  .appbar .avatar::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
   .appbar .avatar:active { transform: scale(.93); }
 
   /* Category filtering remains available in search/folders; Gmail's inbox has no chip row. */
@@ -165,7 +165,7 @@
   }
   #listShell {
     min-height: calc(100dvh - 47px);
-    border-radius: 26px; overflow: hidden; background: var(--surface-lowest);
+    border-radius: 16px; overflow: hidden; background: var(--surface-lowest);
     transform: translateZ(0); -webkit-transform: translateZ(0);
   }
   #list { overflow: visible; padding: 0; }
@@ -177,33 +177,32 @@
     background: var(--surface-lowest);
     border-radius: 0;
     margin: 0;
-    padding: 12.6667px 0 0 24px;
+    padding: 12.6667px 0 0 24px;   /* avatar box starts 24px from the edge */
     min-height: 76.6667px;
     height: 76.6667px;
-    display: flex; gap: 16px;
+    display: flex; gap: 16px;      /* 24 + 40 + 16 => text at x 80 */
     box-shadow: none;
     overflow: visible;
     border: 0;
   }
-  .card + .card { border-top: 2px solid #f8fafd; height: 78.6667px; min-height: 78.6667px; }
-  @media (prefers-color-scheme: dark) { .card + .card { border-top-color: #1e1f20; } }
+  .card + .card { border-top: 2px solid #1e1f20; height: 78.6667px; min-height: 78.6667px; }
+  @media (prefers-color-scheme: light) { .card + .card { border-top-color: #f8fafd; } }
   .card.unread { background: var(--surface-lowest); }
   .card:active { filter: brightness(1.18); }
 
-  .disc { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display:grid;
-    place-items:center; color:#fff; font-weight:500; font-size:16px; letter-spacing:.2px;
-    overflow: hidden; background: #333;
-  }
-  .disc { width: 40px; height: 40px; min-width: 40px; }
+  .disc { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; flex-shrink: 0;
+    display:grid; place-items:center; color:#fff; font-weight:500; font-size:16px;
+    letter-spacing:.2px; overflow: hidden; background: #333; }
   .disc img { width: 40px; height: 40px; object-fit: cover; display: block; border-radius: 50%; }
   .cbody { flex:1; min-width:0; position: relative; padding-right: 0; }
   .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; }
+  .tcount { font-size: 11px; color: var(--on-surface-variant); margin-left: 5px; flex-shrink: 0; }
   .from { font-size: 12px; font-weight: 500; color: var(--on-surface); flex:1; min-width:0;
     line-height: 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 2px; }
   .card.unread .from { font-weight: 600; color: #e3e3e3; }
   .time { font-size: 10px; color: var(--on-surface-variant); flex-shrink:0; font-weight: 400; line-height: 16px; white-space: nowrap; }
   .card.unread .time { color: var(--on-surface-variant); font-weight: 400; }
-  .star { flex:0 0 20px; width: 20px; height: 20px; color: #8e918f; padding: 0; margin: 0 14px 0 0;
+  .star { flex:0 0 20px; width: 20px; height: 20px; color: #8e918f; padding: 0; margin: 0 18px 0 0;
     display: grid; place-items: center; border-radius: 50%; position: relative; z-index: 2; }
   .star::before { content:""; position:absolute; inset:-11px; }
   .star svg { width: 18px; height: 18px; display:block; pointer-events:none; }
@@ -277,7 +276,7 @@
     transform: translateX(100%); transition: transform .28s cubic-bezier(.32,.72,0,1); }
   .view.open { transform: translateX(0); }
   .dnav { display:flex; align-items:center; justify-content:space-between;
-    padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; gap: 6px; }
+    padding: calc(env(safe-area-inset-top) + 2px) 12px 4px; gap: 6px; }
   .dnav .left, .dnav .right { display:flex; align-items:center; }
   #backBtn { background: var(--surface-container-high); color: var(--on-surface); }
   #backBtn:active { background: rgba(127,127,127,.3); }
@@ -285,7 +284,7 @@
     color: var(--on-surface-variant); flex-shrink:0; }
   .iconbtn:active { background: var(--surface-container-high); }
   /* Gmail wraps the top-right actions in a soft pill */
-  .dnav-pill { display:flex; align-items:center; gap: 2px; padding: 0 6px; height: 46px;
+  .dnav-pill { display:flex; align-items:center; gap: 0; padding: 0 8px; height: 46px;
     border-radius: 23px; background: var(--surface-container-high); }
   .dnav-pill .iconbtn { width: 42px; height: 42px; color: var(--on-surface); }
   .dnav-pill .iconbtn:active { background: rgba(127,127,127,.22); }
@@ -324,11 +323,11 @@
     color: var(--on-surface-variant); margin-top: 3px; min-width: 0; }
   .mhead .sub .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .mact { display:flex; align-items:center; gap: 0; flex-shrink: 0; margin-left: 2px; }
-  .subrow { display:flex; align-items:center; gap: 2px; padding-left: 50px; margin-top: 1px; }
+  .subrow { display:flex; align-items:center; gap: 6px; padding-left: 0; margin-top: 1px; }
+  .subrow .toggle-btn { width: 26px; height: 26px; margin-left: -4px; display:grid; place-items:center;
+    color: var(--on-surface-variant); flex-shrink: 0; order: -1; }
   .subrow .who { flex: 1; min-width: 0; font-size: 13px; color: var(--on-surface-variant);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
-  .subrow .toggle-btn { width: 30px; height: 30px; display:grid; place-items:center;
-    color: var(--on-surface-variant); flex-shrink: 0; }
   .mact button { width: 30px; height: 32px; border-radius: 50%; display:grid; place-items:center;
     color: var(--on-surface); flex-shrink: 0; }
   .mact button:active { background: rgba(127,127,127,.2); }
@@ -556,7 +555,7 @@
       </button>
       <input id="search" type="search" placeholder="Search in mail" autocomplete="off" enterkeyhint="search">
       <button class="avatar" id="avatar" aria-label="Google Account: SAI ADITYA REDDY SIRIGIRI" aria-haspopup="dialog" aria-expanded="false">
-        <img src="icons/profile-avatar.png" alt="">
+        <img src="icons/profile-avatar-plain.png" alt="">
       </button>
     </div>
   </div>
@@ -807,7 +806,7 @@
       return '<div class="card'+(m.unread?" unread":"")+((m.attach||m.tag)?" has-meta":"")+'" data-id="'+m.id+'">'+
         '<div class="disc" style="background:'+colorFor(m.from)+'">'+(m.avatar?'<img src="'+esc(m.avatar)+'" alt="">':initials(m.from))+'</div>'+
         '<div class="cbody">'+
-          '<div class="crow1"><div class="from">'+esc(m.from)+'</div>'+
+          '<div class="crow1"><div class="from">'+esc(m.from)+(m.count?'<span class="tcount">'+m.count+'</span>':'')+'</div>'+
             '<div class="time">'+esc(m.time)+'</div>'+
             '<button class="star'+(m.starred?" on":"")+'" data-star="'+m.id+'">'+(m.starred?STAR:STAR_OFF)+'</button></div>'+
           '<div class="subj">'+esc(m.subj)+'</div>'+
