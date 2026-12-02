@@ -1,8 +1,9 @@
-const CACHE = "gmail-m3-v12";
+const CACHE = "gmail-m3-v13";
 const ASSETS = [
   "./",
   "./index.html",
   "./data.js",
+  "./build.txt",
   "./manifest.webmanifest",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
@@ -41,16 +42,21 @@ self.addEventListener("activate", (event) => {
 });
 
 // Online visits get the newest deployed files; the saved copy is the offline fallback.
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  const navigation = event.request.mode === "navigate";
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, navigation ? { cache: "no-store" } : undefined)
       .then((response) => {
-        if (response.ok) {
+        if (response.ok && !url.pathname.endsWith("/build.txt")) {
           const copy = response.clone();
           event.waitUntil(caches.open(CACHE).then((cache) => cache.put(event.request, copy)));
         }

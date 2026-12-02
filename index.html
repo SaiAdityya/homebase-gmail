@@ -1123,13 +1123,57 @@
   var ptr=$("ptr");
   if (ptr) ptr.style.display="none";
 
-  // Restore offline support after the shell has rendered.
-  if ("serviceWorker" in navigator){
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
-        reg.update().catch(function(){});
-      }).catch(function(){});
+  // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
+  // so instead of asking the user to force-quit the Home Screen app we version
+  // the document with the build stamp and reload once when a new build lands.
+  var BUILD = "gmail-m3-v13";
+  // Mark this build as seen so the very first install does not bounce.
+  try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
+  // build.txt is fetched with a unique query on every launch, so a stale
+  // document (GitHub Pages sends max-age=600) can still notice a new deploy
+  // and pull the fresh shell immediately.
+  function checkForNewBuild(){
+    if (!window.fetch) return;
+    fetch("build.txt?n=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ return r.ok ? r.text() : null; })
+      .then(function(txt){
+        var latest = (txt || "").trim();
+        if (!latest || latest === BUILD) return;
+        try { localStorage.setItem("gmail_build_seen", latest); } catch(e){}
+        location.replace(location.pathname + "?v=" + encodeURIComponent(latest) + "&n=" + Date.now());
+      })
+      .catch(function(){});
+  }
+  function watchServiceWorker(){
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      if (watchServiceWorker.done) return;
+      watchServiceWorker.done = true;
+      var key = "gmail_build_seen";
+      var seen = null;
+      try { seen = localStorage.getItem(key); } catch(e){}
+      if (seen === BUILD) return;
+      try { localStorage.setItem(key, BUILD); } catch(e){}
+      location.replace(location.pathname + "?v=" + encodeURIComponent(BUILD));
     });
+  }
+  checkForNewBuild();
+  setInterval(checkForNewBuild, 25000);
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible") checkForNewBuild();
+  });
+  if ("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
+      watchServiceWorker();
+      reg.update().catch(function(){});
+      // Check again when the app returns to the foreground.
+      document.addEventListener("visibilitychange", function(){
+        if (document.visibilityState === "visible") reg.update().catch(function(){});
+      });
+    }).catch(function(){});
+    // Safety net: if a newer worker is already installed, make it take over.
+    navigator.serviceWorker.getRegistration().then(function(reg){
+      if (reg && reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+    }).catch(function(){});
   }
 
   renderAll();
