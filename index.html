@@ -587,16 +587,16 @@
     display: block; align-self: flex-start;
   }
   .account-identity:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
-  .account-identity.expanded {
-    flex: 1 0 100%; order: 3; padding-top: 5px; padding-bottom: 2px;
-  }
+  /* Gmail wraps the identity onto its own row under the avatar row; the full
+     name and address are always visible at full size, never ellipsised. */
+  .account-identity { flex: 1 0 100%; order: 3; padding: 14px 2px 2px; align-self: stretch; }
   .account-name {
-    display: block; color: var(--acct-text); font-size: 16px; line-height: 20px; font-weight: 500;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: block; color: var(--acct-text); font-size: 21px; line-height: 27px; font-weight: 500;
+    white-space: normal; overflow-wrap: anywhere;
   }
   .account-email {
-    display: block; color: var(--acct-text); font-size: 13px; line-height: 18px; margin-top: 3px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: block; color: var(--acct-text); font-size: 16px; line-height: 22px; margin-top: 6px;
+    white-space: normal; overflow-wrap: anywhere;
   }
   .account-identity.expanded .account-name,
   .account-identity.expanded .account-email {
@@ -1578,7 +1578,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v28";
+  var BUILD = "gmail-m3-v29";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
