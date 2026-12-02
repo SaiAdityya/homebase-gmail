@@ -272,8 +272,9 @@ For the Following Winter Semester 26-27`,
     thread: [
       {
         from: "me",
+        fromName: "SAI ADITYA REDDY SIRIGIRI 24BCE7123",
         email: ME.email,
-        to: [{ name: "B S Chandana", email: "saichandana.bolen@vitap.ac.in" }],
+        to: [{ name: "Sai Chandana Bolem", email: "saichandana.bolen@vitap.ac.in" }],
         date: "2 Dec 2026 at 2:36 PM",
         time: "2:36 PM",
         avatar: "icons/me-avatar.png",
@@ -290,6 +291,7 @@ For the Following Winter Semester 26-27`
       },
       {
         from: "B S Chandana",
+        fromName: "Sai Chandana Bolem",
         email: "saichandana.bolen@vitap.ac.in",
         to: [{ name: "SAI ADITYA REDDY SIRIGIRI 24BCE7123", email: ME.email }],
         date: "2 Dec 2026 at 2:41 PM",

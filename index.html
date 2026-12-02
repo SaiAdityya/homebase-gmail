@@ -1039,7 +1039,7 @@
     var cc = recipientBlock(msg.cc);
     var rows = "";
     rows += '<div class="drow"><div class="lbl">From</div><div class="val">'+
-      '<div class="n">'+esc(msg.from)+'</div><div class="e">'+esc(msg.email||"")+'</div></div></div>';
+      '<div class="n">'+esc(msg.fromName || msg.from)+'</div><div class="e">'+esc(msg.email||"")+'</div></div></div>';
     if (to) rows += '<div class="drow"><div class="lbl">To</div><div class="val">'+to+'</div></div>';
     if (cc) rows += '<div class="drow"><div class="lbl">cc</div><div class="val">'+cc+'</div></div>';
     if (msg.date) rows += '<div class="drow"><div class="lbl">Date</div><div class="val"><span class="e">'+esc(msg.date)+'</span></div></div>';
@@ -1378,7 +1378,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v22";
+  var BUILD = "gmail-m3-v23";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
