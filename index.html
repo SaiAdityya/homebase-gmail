@@ -157,15 +157,17 @@
   /* ===== Gmail flat inbox ===== */
   #listWrap {
     position: relative;
-    margin: 0;
+    margin: 0 8px;          /* the inbox tray is inset 8px from both edges */
+    padding-top: 0;
+    background: var(--surface);   /* lighter page shows the card gaps */
   }
   .inbox-title {
-    height: 47px; padding: 24px 14px 0 11px; background: var(--surface);
+    height: 47px; padding: 22px 6px 0; background: transparent;
     color: var(--on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 400;
   }
   #listShell {
     min-height: calc(100dvh - 47px);
-    border-radius: 16px; overflow: hidden; background: var(--surface-lowest);
+    border-radius: 0; overflow: visible; background: transparent;
     transform: translateZ(0); -webkit-transform: translateZ(0);
   }
   #list { overflow: visible; padding: 0; }
@@ -175,49 +177,51 @@
   .card {
     position: relative;
     background: var(--surface-lowest);
-    border-radius: 0;
+    border-radius: 14px;             /* Gmail's rounded conversation cards */
     margin: 0;
-    padding: 12.6667px 0 0 24px;   /* avatar box starts 24px from the edge */
+    padding: 12px 0 0 16px;          /* avatar starts 16px inside the card */
     min-height: 76.6667px;
     height: 76.6667px;
-    display: flex; gap: 16px;      /* 24 + 40 + 16 => text at x 80 */
+    display: flex; gap: 17px;        /* 16 + 40 + 17 => text at x 81 */
     box-shadow: none;
     overflow: visible;
     border: 0;
   }
-  .card + .card { border-top: 2px solid #1e1f20; height: 78.6667px; min-height: 78.6667px; }
-  @media (prefers-color-scheme: light) { .card + .card { border-top-color: #f8fafd; } }
+  /* 8px gap between cards, matching the reference tray */
+  .card + .card { margin-top: 8px; height: 76.6667px; min-height: 76.6667px; }
   .card.unread { background: var(--surface-lowest); }
   .card:active { filter: brightness(1.18); }
 
   .disc { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; flex-shrink: 0;
     display:grid; place-items:center; color:#fff; font-weight:500; font-size:16px;
     letter-spacing:.2px; overflow: hidden; background: #333; }
+  .card .disc { margin-top: 0; }
   .disc img { width: 40px; height: 40px; object-fit: cover; display: block; border-radius: 50%; }
   .cbody { flex:1; min-width:0; position: relative; padding-right: 0; }
-  .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; }
+  .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; padding-right: 16px; }
   .tcount { font-size: 11px; color: var(--on-surface-variant); margin-left: 5px; flex-shrink: 0; }
   .from { font-size: 12px; font-weight: 500; color: var(--on-surface); flex:1; min-width:0;
     line-height: 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 2px; }
   .card.unread .from { font-weight: 600; color: #e3e3e3; }
   .time { font-size: 10px; color: var(--on-surface-variant); flex-shrink:0; font-weight: 400; line-height: 16px; white-space: nowrap; }
   .card.unread .time { color: var(--on-surface-variant); font-weight: 400; }
-  .star { flex:0 0 20px; width: 20px; height: 20px; color: #8e918f; padding: 0; margin: 0 18px 0 0;
-    display: grid; place-items: center; border-radius: 50%; position: relative; z-index: 2; }
+  .star { position: absolute; right: 16px; bottom: 11px; width: 20px; height: 20px;
+    color: #8e918f; padding: 0; margin: 0; display: grid; place-items: center;
+    border-radius: 50%; z-index: 2; }
   .star::before { content:""; position:absolute; inset:-11px; }
   .star svg { width: 18px; height: 18px; display:block; pointer-events:none; }
   .star.on { color: var(--star); }
   .star:active { transform: scale(1.18); }
   .subj { font-size: 12.5px; line-height: 17px; margin-top: 1px; color: var(--on-surface); font-weight: 400;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 2px; }
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 48px; }
   .card.unread .subj { font-weight: 600; color: #e3e3e3; }
   .prev { font-size: 12px; color: #c4c7c5; margin-top: 3px; line-height: 16px;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 48px; }
   .prev.unread { color: #c4c7c5; font-weight: 400; }
   /* Gmail places labels/attachments on the metadata line instead of adding
      another line below the snippet. This prevents clipping in fixed rows. */
-  .meta-row { display:flex; align-items:center; min-width:0; height:22px; margin-top:4px; padding-right:2px; }
-  .meta-row .prev { flex:1; min-width:0; margin:0 0 0 8px; line-height:16px; }
+  .meta-row { display:flex; align-items:center; min-width:0; height:22px; margin-top:4px; padding-right:48px; }
+  .meta-row .prev { flex:1; min-width:0; margin:0 0 0 8px; line-height:16px; padding-right: 0; }
   .clip { display:flex; align-items:center; gap:5px; width:fit-content; max-width:100%;
     height:20px; margin:0; padding:0 7px;
     font-size: 10px; font-weight:400; color: var(--on-surface-variant);
@@ -1126,7 +1130,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v13";
+  var BUILD = "gmail-m3-v14";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
