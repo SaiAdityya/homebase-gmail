@@ -292,6 +292,50 @@
   .view { position:fixed; inset:0; background: var(--surface); z-index:50; display:flex; flex-direction:column;
     transform: translateX(100%); transition: transform .28s cubic-bezier(.32,.72,0,1); }
   .view.open { transform: translateX(0); }
+  /* ---------- Contact / sender card ---------- */
+  .contactview { background: var(--surface); }
+  .contactview [hidden] { display: none !important; }
+  .contact-scroll { flex: 1 1 auto; overflow-y: auto; padding: 6px 0 calc(env(safe-area-inset-bottom) + 24px); }
+  .c-hero { display: flex; flex-direction: column; align-items: center; padding: 18px 24px 0; }
+  .c-avatar { position: relative; width: 104px; height: 104px; }
+  .c-avatar .disc { width: 104px; height: 104px; border-radius: 50%; font-size: 44px; font-weight: 400; }
+  .c-avatar .disc img { border-radius: 50%; }
+  .c-badge { position: absolute; right: -2px; bottom: 2px; width: 34px; height: 34px; border-radius: 50%;
+    background: #aecbfa; color: #174ea6; display: grid; place-items: center;
+    box-shadow: 0 0 0 3px var(--surface); }
+  .c-name { margin-top: 16px; font-size: 21px; font-weight: 500; color: var(--on-surface);
+    text-align: center; line-height: 1.3; }
+  .c-sub { margin-top: 6px; font-size: 13.5px; font-weight: 600; letter-spacing: .3px;
+    color: var(--on-surface-variant); text-transform: uppercase; text-align: center; }
+  .c-actions { display: flex; gap: 26px; justify-content: center; margin: 18px 0 4px; }
+  .c-actions button { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--surface-container-high); color: var(--on-surface); }
+  .c-actions button.primary { background: #0b57a4; color: #d6e4ff; }
+  .c-actions button:disabled { opacity: .55; }
+  .c-actions button:active:not(:disabled) { filter: brightness(1.15); }
+  .c-card { margin: 20px 12px 0; background: #2b2c2e; border-radius: 16px; }
+  .c-row { display: flex; align-items: center; gap: 16px; padding: 18px 18px; min-height: 62px;
+    color: var(--on-surface); font-size: 15.5px; }
+  .c-row + .c-row { border-top: 1px solid rgba(255,255,255,.06); }
+  .c-row svg { flex-shrink: 0; color: var(--on-surface-variant); }
+  .c-row .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .c-head { margin: 24px 12px 0; padding: 16px 18px 12px; font-size: 13px; font-weight: 700;
+    letter-spacing: .2px; color: var(--on-surface-variant); background: #2b2c2e;
+    border-radius: 16px 16px 0 0; text-align: left; }
+  .c-item { display: flex; align-items: center; gap: 16px; margin: 0 12px 2px; padding: 13px 18px;
+    background: #2b2c2e; border-radius: 2px; color: var(--on-surface); text-align: left;
+    width: calc(100% - 24px); }
+  .c-item:active { filter: brightness(1.2); }
+  .c-item:last-of-type { border-radius: 2px 2px 16px 16px; }
+  .c-item .gicon { width: 28px; height: 28px; flex-shrink: 0; }
+  .c-item .txt { flex: 1; min-width: 0; }
+  .c-item .t { font-size: 15.5px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c-item .d { font-size: 12.5px; color: var(--on-surface-variant); margin-top: 3px; }
+  .c-see { margin: 2px 12px 0; padding: 15px; text-align: center; background: #2b2c2e;
+    border-radius: 2px 2px 16px 16px; color: var(--on-surface); font-size: 14.5px;
+    font-weight: 500; width: calc(100% - 24px); }
+  .c-see:active { filter: brightness(1.2); }
+
   .dnav { display:flex; align-items:center; justify-content:space-between;
     padding: calc(env(safe-area-inset-top) + 2px) 12px 4px; gap: 6px; }
   .dnav .left, .dnav .right { display:flex; align-items:center; }
@@ -679,6 +723,29 @@
     <button class="wide" id="fwdBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 17 6-5-6-5v3c-7 0-10 3-12 7 2-3 5-4 12-4v3Z"></path></svg><span>Forward</span></button>
     <button class="round" id="reactBtn" aria-label="Add reaction"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"></path><path d="M9 9.5h.01M15 9.5h.01"></path></svg></button>
   </div>
+</div>
+
+<!-- Contact / sender card (opened by tapping an avatar) -->
+<div class="view contactview" id="contact">
+  <div class="dnav">
+    <div class="left">
+      <button class="iconbtn" id="cBackBtn" aria-label="Back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m14 6-6 6 6 6"></path></svg>
+      </button>
+    </div>
+    <div class="right dnav-pill" id="cNavRight">
+      <button class="iconbtn" id="cAddBtn" aria-label="Add to contacts">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0"></path><path d="M17.5 8v6M14.5 11h6"></path></svg>
+      </button>
+      <button class="iconbtn" id="cEditBtn" aria-label="Edit contact" hidden>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg>
+      </button>
+      <button class="iconbtn" id="cMoreBtn" aria-label="More">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+      </button>
+    </div>
+  </div>
+  <div class="contact-scroll" id="contactBody"></div>
 </div>
 
 <!-- Compose -->
@@ -1092,7 +1159,7 @@
     var html = '';
     html += '<div class="msg'+(open?' expanded':'')+'" data-msg="'+idx+'">';
     html += '<div class="mhead">';
-    html += '<div class="disc" style="background:'+avatarColor(msg.from)+'">'+(msg.avatar?'<img src="'+esc(msg.avatar)+'" alt="">':initials(msg.from))+'</div>';
+    html += '<button class="disc" data-contact="'+esc(msg.from)+'" aria-label="Contact '+esc(msg.from)+'" style="background:'+avatarColor(msg.from)+'">'+(msg.avatar?'<img src="'+esc(msg.avatar)+'" alt="">':initials(msg.from))+'</button>';
     html += '<div class="meta"><div class="nm"><span class="sender">'+esc(msg.from)+'</span>'+
             '<span class="time">'+esc(msg.time||msg.date||"")+'</span></div></div>';
     html += '<div class="mact">'+
@@ -1125,6 +1192,97 @@
     html += '</div>';
     return html;
   }
+
+  /* ---------- contact / sender card ---------- */
+  var CONTACTS = {
+    "noreply.sdc": { name: "noreply.sdc@vitap.ac.in", email: "noreply.sdc@vitap.ac.in",
+      avatar: "icons/senders/noreply.png", isEmailOnly: true,
+      recent: [
+        { t: "VTOP Login OTP Needed", d: "4:40 PM" },
+        { t: "Your INC registration is approved", d: "Mon 11:24 PM" },
+        { t: "VTOP Login OTP Needed", d: "Mon 7:32 PM" },
+        { t: "VTOP Login OTP Needed", d: "Sat 1:46 PM" }
+      ]},
+    "B S Chandana": { name: "Sai Chandana Bolem", email: "saichandana.bolen@vitap.ac.in",
+      avatar: "icons/senders/chandana-photo.png", photo: true,
+      recent: [
+        { t: "Re: Regarding Leaving At 1:00pm", d: "Nov 13" },
+        { t: "Mentor-Mentee Meeting-3 Regd", d: "Nov 10" },
+        { t: "Reminder2: Last Call - Mentor-Mentee Meeting", d: "Oct 3" },
+        { t: "Reminder: Last Call - Mentor-Mentee Meeting", d: "Sep 29" }
+      ]},
+    "me": { name: "SAI ADITYA REDDY SIRIGIRI 24BCE7123", email: ME.email,
+      avatar: "icons/me-avatar.png", me: true, sub: "BTECH-CSE-CORE", recent: [] }
+  };
+
+  function gmailM(){
+    return '<svg class="gicon" viewBox="0 0 48 48" aria-hidden="true">'+
+      '<path fill="#4285F4" d="M6 14.5v20A2.5 2.5 0 0 0 8.5 37H13V20.2L6 14.5Z"></path>'+
+      '<path fill="#34A853" d="M35 20.2V37h4.5a2.5 2.5 0 0 0 2.5-2.5v-20L35 20.2Z"></path>'+
+      '<path fill="#FBBC04" d="M35 11.4V20.2L42 14.5v-1.1c0-3-3.4-4.7-5.8-2.9L35 11.4Z"></path>'+
+      '<path fill="#EA4335" d="M13 20.2V11.4L24 19.6l11-8.2v8.8L24 28.4 13 20.2Z"></path>'+
+      '<path fill="#C5221F" d="M6 13.4v1.1l7 5.7v-8.8l-1.2-.9C9.4 8.7 6 10.4 6 13.4Z"></path></svg>';
+  }
+  function calBadge(){
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+
+      '<rect x="3" y="3" width="7" height="7" rx="1.2"></rect><rect x="14" y="3" width="7" height="7" rx="1.2"></rect>'+
+      '<rect x="3" y="14" width="7" height="7" rx="1.2"></rect><rect x="14" y="14" width="7" height="7" rx="1.2"></rect></svg>';
+  }
+
+  function contactFor(sender){
+    if (CONTACTS[sender]) return CONTACTS[sender];
+    var m = state.mails.find(function(x){ return x.from === sender; }) || {};
+    var msg = (m.thread && m.thread[0]) || {};
+    return { name: sender, email: msg.email || m.email || (sender.toLowerCase().replace(/[^a-z0-9]+/g,".") + "@vitap.ac.in"),
+      avatar: m.avatar, recent: recentFor(sender) };
+  }
+  function recentFor(sender){
+    return state.mails.filter(function(x){ return x.from === sender && !x.sent; })
+      .slice(0,4).map(function(x){ return { t: x.subj, d: x.time }; });
+  }
+
+  function openContact(sender){
+    var c = contactFor(sender);
+    var h = '';
+    h += '<div class="c-hero">';
+    h += '<div class="c-avatar"><div class="disc" style="background:'+avatarColor(sender)+'">'+
+         (c.avatar ? '<img src="'+esc(c.avatar)+'" alt="">' : initials(c.name))+'</div>'+
+         '<span class="c-badge">'+calBadge()+'</span></div>';
+    h += '<div class="c-name">'+esc(c.name)+(c.me?' (you)':'')+'</div>';
+    if (c.sub) h += '<div class="c-sub">'+esc(c.sub)+'</div>';
+    h += '<div class="c-actions">'+
+      '<button class="primary" id="cMailBtn" aria-label="Email"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7.5 8 6 8-6"></path></svg></button>'+
+      '<button class="primary" id="cCalBtn" aria-label="Schedule"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2.5"></rect><path d="M3 10h18M8 3v4M16 3v4"></path><rect x="7" y="13" width="5" height="5" rx="1" fill="currentColor" stroke="none"></rect></svg></button>'+
+      '<button disabled aria-label="Chat"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8 8 0 0 1-8 8 8.5 8.5 0 0 1-3.8-.9L3 20l1.4-5.2A8 8 0 1 1 20 11.5Z"></path></svg></button>'+
+      '<button disabled aria-label="Call"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 5 6.7 2 2 0 0 1 7 3.5Z"></path></svg></button>'+
+    '</div></div>';
+    h += '<div class="c-card"><div class="c-row">'+
+      '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7.5 8 6 8-6"></path></svg>'+
+      '<span class="val">'+esc(c.email)+'</span></div></div>';
+    if (c.recent && c.recent.length){
+      h += '<div class="c-head">Recent interactions</div>';
+      c.recent.forEach(function(r){
+        h += '<button class="c-item"><span class="gicon">'+gmailM()+'</span><span class="txt">'+
+             '<div class="t">'+esc(r.t)+'</div><div class="d">'+esc(r.d)+'</div></span></button>';
+      });
+      h += '<button class="c-see">See more</button>';
+    }
+    h += '</div>';
+    $("contactBody").innerHTML = h;
+    $("cEditBtn").hidden = !c.me;
+    $("cAddBtn").hidden = !!c.me;
+    $("contactBody").scrollTop = 0;
+    $("contact").classList.add("open");
+    $("cBackBtn").onclick = closeContact;
+    var mailBtn = $("cMailBtn");
+    if (mailBtn) mailBtn.onclick = function(){
+      closeContact();
+      setTimeout(function(){ openCompose({ to: c.email }); }, 180);
+    };
+    var calBtn = $("cCalBtn");
+    if (calBtn) calBtn.onclick = function(){ toast("Event created with " + c.name); };
+  }
+  function closeContact(){ $("contact").classList.remove("open"); }
 
   /* ---------- attachment image viewer ---------- */
   var AV = { el:null, prevScroll:0 };
@@ -1405,6 +1563,10 @@
   $("tabChat").onclick = function(){ toast("Google Chat"); };
   $("tabMeet").onclick = function(){ toast("Google Meet"); };
   $("search").addEventListener("input", function(e){ query=e.target.value.trim(); renderList(); });
+  document.addEventListener("click", function(e){
+    var d = e.target.closest ? e.target.closest("#detailBody .disc[data-contact]") : null;
+    if (d){ e.preventDefault(); e.stopPropagation(); openContact(d.getAttribute("data-contact")); }
+  }, true);
   wireViewer();
   wireZoom();
 
@@ -1416,7 +1578,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v25";
+  var BUILD = "gmail-m3-v26";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
