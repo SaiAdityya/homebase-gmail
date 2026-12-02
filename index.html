@@ -162,7 +162,7 @@
     background: var(--surface);   /* lighter page shows the card gaps */
   }
   .inbox-title {
-    height: 47px; padding: 22px 6px 0; background: transparent;
+    height: 47px; padding: 22px 6px 0 16px; background: transparent;
     color: var(--on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 400;
   }
   #listShell {
@@ -177,7 +177,7 @@
   .card {
     position: relative;
     background: var(--surface-lowest);
-    border-radius: 14px;             /* Gmail's rounded conversation cards */
+    border-radius: 8px;              /* Gmail's gently rounded conversation cards */
     margin: 0;
     padding: 12px 0 0 16px;          /* avatar starts 16px inside the card */
     min-height: 76.6667px;
@@ -187,8 +187,8 @@
     overflow: visible;
     border: 0;
   }
-  /* 8px gap between cards, matching the reference tray */
-  .card + .card { margin-top: 8px; height: 76.6667px; min-height: 76.6667px; }
+  /* only a hairline of page colour between cards, as in the reference */
+  .card + .card { margin-top: 2px; height: 76.6667px; min-height: 76.6667px; }
   .card.unread { background: var(--surface-lowest); }
   .card:active { filter: brightness(1.18); }
 
@@ -198,14 +198,14 @@
   .card .disc { margin-top: 0; }
   .disc img { width: 40px; height: 40px; object-fit: cover; display: block; border-radius: 50%; }
   .cbody { flex:1; min-width:0; position: relative; padding-right: 0; }
-  .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; padding-right: 16px; }
+  .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; padding-right: 17px; }
   .tcount { font-size: 11px; color: var(--on-surface-variant); margin-left: 5px; flex-shrink: 0; }
   .from { font-size: 12px; font-weight: 500; color: var(--on-surface); flex:1; min-width:0;
     line-height: 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 2px; }
   .card.unread .from { font-weight: 600; color: #e3e3e3; }
   .time { font-size: 10px; color: var(--on-surface-variant); flex-shrink:0; font-weight: 400; line-height: 16px; white-space: nowrap; }
   .card.unread .time { color: var(--on-surface-variant); font-weight: 400; }
-  .star { position: absolute; right: 16px; bottom: 11px; width: 20px; height: 20px;
+  .star { position: absolute; right: 16px; bottom: 13px; width: 20px; height: 20px;
     color: #8e918f; padding: 0; margin: 0; display: grid; place-items: center;
     border-radius: 50%; z-index: 2; }
   .star::before { content:""; position:absolute; inset:-11px; }
@@ -1130,7 +1130,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v14";
+  var BUILD = "gmail-m3-v15";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
