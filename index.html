@@ -401,24 +401,34 @@
   .account-profile-card { overflow: hidden; }
   .account-profile {
     min-height: 80px; padding: 12px;
-    display: flex; align-items: flex-start; gap: 12px;
+    display: flex; align-items: flex-start; flex-wrap: wrap; gap: 20px;
   }
   .account-profile .avatar {
     width: 56px; height: 56px; min-width: 56px; margin: 0; border: 0; font-size: 23px;
   }
-  .account-identity { flex: 1; min-width: 0; padding-top: 1px; }
+  .account-identity {
+    flex: 1; min-width: 0; padding: 1px 0 0; text-align: left;
+    display: block; align-self: flex-start;
+  }
+  .account-identity:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 8px; }
+  .account-identity.expanded {
+    flex: 1 0 100%; order: 3; padding-top: 5px; padding-bottom: 2px;
+  }
   .account-name {
-    color: var(--acct-text); font-size: 16px; line-height: 20px; font-weight: 500;
-    white-space: normal; overflow: visible; text-overflow: clip;
-    overflow-wrap: anywhere; word-break: break-word;
+    display: block; color: var(--acct-text); font-size: 16px; line-height: 20px; font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .account-email {
-    color: var(--acct-text); font-size: 13px; line-height: 18px; margin-top: 3px;
+    display: block; color: var(--acct-text); font-size: 13px; line-height: 18px; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .account-identity.expanded .account-name,
+  .account-identity.expanded .account-email {
     white-space: normal; overflow: visible; text-overflow: clip;
     overflow-wrap: anywhere; word-break: break-word;
   }
   .account-tools {
-    width: 44px; min-height: 40px;
+    width: 52px; min-height: 40px;
     display: flex; align-items: center; justify-content: space-between;
     flex-shrink: 0; padding-top: 3px;
   }
@@ -568,10 +578,10 @@
     <section class="account-card account-profile-card" aria-label="Signed in account">
       <div class="account-profile">
         <div class="avatar"><img src="icons/profile-avatar.png" alt=""></div>
-        <div class="account-identity">
-          <div class="account-name">SAI ADITYA REDDY SIRIGIRI</div>
-          <div class="account-email">aditya.24bce7123@vitapstudent.ac.in</div>
-        </div>
+        <button class="account-identity" id="accountIdentity" type="button" aria-expanded="false" aria-label="Show full account details">
+          <span class="account-name">SAI ADITYA REDDY SIRIGIRI</span>
+          <span class="account-email">aditya.24bce7123@vitapstudent.ac.in</span>
+        </button>
         <div class="account-tools">
           <button class="account-more" id="accountMore" aria-label="Account options">
             <i></i><i></i><i></i>
@@ -801,16 +811,27 @@
 
   function openAccount(){
     closeDrawer();
+    setAccountDetails(false);
     $("accountView").classList.add("open");
     $("accountView").setAttribute("aria-hidden", "false");
     $("avatar").setAttribute("aria-expanded", "true");
     setTimeout(function(){ $("accountDone").focus({preventScroll:true}); }, 100);
   }
   function closeAccount(){
+    setAccountDetails(false);
     $("accountView").classList.remove("open");
     $("accountView").setAttribute("aria-hidden", "true");
     $("avatar").setAttribute("aria-expanded", "false");
     $("avatar").focus({preventScroll:true});
+  }
+  function setAccountDetails(expanded){
+    var identity = $("accountIdentity");
+    identity.classList.toggle("expanded", expanded);
+    identity.setAttribute("aria-expanded", String(expanded));
+    identity.setAttribute("aria-label", expanded ? "Hide full account details" : "Show full account details");
+  }
+  function toggleAccountDetails(){
+    setAccountDetails(!$("accountIdentity").classList.contains("expanded"));
   }
   function setAccountList(open){
     $("accountSwitcher").classList.toggle("open", open);
@@ -861,6 +882,7 @@
   $("accountDone").onclick = closeAccount;
   $("accountExpand").onclick = function(){ setAccountList($("accountExpand").getAttribute("aria-expanded") !== "true"); };
   $("accountMore").onclick = function(){ setAccountList($("accountExpand").getAttribute("aria-expanded") !== "true"); };
+  $("accountIdentity").onclick = toggleAccountDetails;
   $("recommendedBtn").onclick = function(){
     var open = $("recommendedBody").classList.toggle("open");
     $("recommendedBtn").setAttribute("aria-expanded", String(open));
