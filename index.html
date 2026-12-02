@@ -190,6 +190,10 @@
   /* only a hairline of surface between cards, as in the reference */
   .card + .card { margin-top: 2px; height: 76.6667px; min-height: 76.6667px; }
   .card.unread { background: var(--surface-lowest); }
+  /* a card carrying Gmail's reminder pill grows so the pill is fully visible */
+  #list .card.has-remind { height: auto !important; min-height: 76.6667px; padding-bottom: 14px;
+    align-items: flex-start; }
+  #list .card.has-remind .disc { margin-top: 4px; }
   .card:active { filter: brightness(1.18); }
 
   .disc { width: 40px; height: 40px; min-width: 40px; border-radius: 50%; flex-shrink: 0;
@@ -201,6 +205,13 @@
   .mhead .disc img { width: 40px; height: 40px; }
   .cbody { flex:1; min-width:0; position: relative; padding-right: 0; }
   .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; padding-right: 17px; }
+  .udot { width: 8px; height: 8px; border-radius: 50%; background: #8ab4f8; flex-shrink: 0; margin-left: 7px; display:inline-block; vertical-align: middle; }
+  .clip.attach .pdfbox { background: #d93025; color:#fff; font-size: 7.5px; font-weight: 700;
+    letter-spacing: .2px; padding: 2px 3px; border-radius: 3px; line-height: 1; }
+  .plusn { font-size: 12px; color: var(--on-surface-variant); margin-left: 8px; flex-shrink: 0; }
+  .remindrow { margin-top: 10px; }
+  .remindpill { display:inline-block; padding: 7px 16px; border-radius: 16px; background: #1f4b57;
+    color: #8fd6f0; font-size: 13px; font-weight: 500; }
   .tcount { font-size: 11px; color: var(--on-surface-variant); margin-left: 5px; flex-shrink: 0; }
   .from { font-size: 12px; font-weight: 500; color: var(--on-surface); flex:1; min-width:0;
     line-height: 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 2px; }
@@ -789,12 +800,35 @@
   var MAIL_FOLDERS = ["Inbox","Starred","Snoozed","Sent","Drafts","All mail"];
   var LABEL_FOLDERS = ["Important","Scheduled","Spam","Trash"];
 
+  /* Gmail's inbox row is driven by the *latest* message of a conversation:
+     the sender is whoever replied last, the timestamp is that reply's time and
+     the snippet comes from that reply. */
+  var EXTRA_DATA = (typeof EXTRA !== "undefined") ? EXTRA : [];
+  var SOURCE = SEED.concat(EXTRA_DATA).map(function(m){
+    if (!m.thread || !m.thread.length) return m;
+    var last = m.thread[m.thread.length - 1];
+    var prev = (last.body || "").replace(/\s+/g, " ").trim().slice(0, 140);
+    return Object.assign({}, m, {
+      from: last.from || m.from,
+      fromName: last.fromName || m.fromName,
+      email: last.email || m.email,
+      time: last.time || m.time,
+      date: last.date || m.date,
+      avatar: last.avatar || m.avatar,
+      prev: prev || m.prev,
+      toLine: last.toLine || m.toLine,
+      cc: last.cc || m.cc,
+      attachments: last.attachments || m.attachments,
+      attachExtra: last.attachExtra || m.attachExtra
+    });
+  });
+
   function load(){
     try {
-      var d = JSON.parse(localStorage.getItem("gmail_m3_v4"));
+      var d = JSON.parse(localStorage.getItem("gmail_m3_v5"));
       if (d && d.mails) {
         d.mails = d.mails.map(function(m){
-          var seed = SEED[m.id];
+          var seed = SOURCE[m.id];
           if (!seed) return m;
           return Object.assign({}, m, seed, {
             id: m.id,
@@ -810,11 +844,11 @@
         return d;
       }
     } catch(e){}
-    try { localStorage.removeItem("gmail_m3_v1"); localStorage.removeItem("gmail_m3_v2"); } catch(e){}
-    var mails = SEED.map(function(m,i){ return Object.assign({id:i, unread: i<4, archived:false, sent:false, starred: false, trash:false}, m); });
+    try { localStorage.removeItem("gmail_m3_v1"); localStorage.removeItem("gmail_m3_v2"); localStorage.removeItem("gmail_m3_v4"); } catch(e){}
+    var mails = SOURCE.map(function(m,i){ return Object.assign({id:i, unread: false, archived:false, sent:false, starred: !!m.starred, trash:false}, m); });
     return { mails: mails, cat: "Primary", nextId: mails.length, folder: "Inbox" };
   }
-  function save(){ try { localStorage.setItem("gmail_m3_v4", JSON.stringify(state)); } catch(e){} }
+  function save(){ try { localStorage.setItem("gmail_m3_v5", JSON.stringify(state)); } catch(e){} }
   var state = load();
   var curCat = state.cat || "Primary";
   var curFolder = state.folder || "Inbox";
@@ -882,21 +916,23 @@
       return;
     }
     $("list").innerHTML = mails.map(function(m){
-      return '<div class="card'+(m.unread?" unread":"")+((m.attach||m.tag)?" has-meta":"")+'" data-id="'+m.id+'">'+
+      return '<div class="card'+(m.unread?" unread":"")+((m.attach||m.tag)?" has-meta":"")+(m.remind?" has-remind":"")+'" data-id="'+m.id+'">'+
         '<div class="disc" style="background:'+avatarColor(m.from)+'">'+(m.avatar?'<img src="'+esc(m.avatar)+'" alt="">':initials(m.from))+'</div>'+
         '<div class="cbody">'+
           '<div class="crow1"><div class="from">'+esc(m.from)+(m.count?'<span class="tcount">'+m.count+'</span>':'')+'</div>'+
-            '<div class="time">'+esc(m.time)+'</div>'+
+            '<div class="time">'+esc(m.time)+(m.unread?'<span class="udot" aria-label="Unread"></span>':'')+'</div>'+
             '<button class="star'+(m.starred?" on":"")+'" data-star="'+m.id+'">'+(m.starred?STAR:STAR_OFF)+'</button></div>'+
           '<div class="subj">'+esc(m.subj)+'</div>'+
           ((m.attach||m.tag)
             ? '<div class="meta-row">'+
                 (m.attach
-                  ? '<div class="clip attach"><svg class="clip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.6-8.9 8.9a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7l-9.6 9.6a2 2 0 0 1-2.8-2.8l8.9-8.9"></path></svg><span>'+esc(m.attach)+'</span></div>'
+                  ? '<div class="clip attach"><span class="pdfbox">'+(/\.pdf$/i.test(m.attach)?"PDF":"IMG")+'</span><span>'+esc(m.attach)+'</span></div>'+
+                    (m.attachExtra && m.attachExtra.length ? '<span class="plusn">+'+m.attachExtra.length+'</span>' : '')
                   : '<div class="clip tag"><span>'+esc(m.tag)+'</span></div>'+
                     '<div class="prev'+(m.unread?" unread":"")+'">'+esc(m.prev)+'</div>')+
               '</div>'
             : '<div class="prev'+(m.unread?" unread":"")+'">'+esc(m.prev)+'</div>')+
+          (m.remind ? '<div class="remindrow"><span class="remindpill">'+esc(m.remind)+'</span></div>' : '')+
         '</div></div>';
     }).join("");
     Array.prototype.forEach.call($("list").querySelectorAll(".card"), function(r){
@@ -1380,7 +1416,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v24";
+  var BUILD = "gmail-m3-v25";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale

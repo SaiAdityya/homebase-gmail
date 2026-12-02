@@ -720,5 +720,675 @@ This is an automated message. Please do not reply to this email.`
   }
 ];
 
-/* A few more detailed mails generated in the same style as the references. */
-const EXTRA = [];
+/* Additional detailed mails (12) appended at the bottom of the inbox. */
+const EXTRA = [
+  {
+    from: "Rafael Gonzalez Macho (Classroom)",
+    subj: "Notification settings FRL1004 - BASIC SPANISH - 2026-27",
+    prev: "You are receiving this email because you turned on notifications for FRL1004 - Basic Spanish.",
+    time: "25 Nov",
+    cat: "Updates",
+    avatar: "icons/senders/rafael.png",
+    unread: false,
+    starred: true,
+    thread: [
+      {
+        from: "Rafael Gonzalez Macho (Classroom)",
+        fromName: "Rafael Gonzalez Macho",
+        email: "classroom-noreply@google.com",
+        to: [{ name: "SAI ADITYA REDDY SIRIGIRI 24BCE7123", email: "aditya.24bce7123@vitapstudent.ac.in" }],
+        date: "25 Nov 2026 at 6:02 PM",
+        time: "25 Nov",
+        avatar: "icons/senders/rafael.png",
+        toLine: "to me",
+        body: `Hola,
+
+Your notification settings for the class "FRL1004 - BASIC SPANISH - 2026-27" have been updated.
+
+You will now receive notifications for:
+• New assignments posted in the class
+• New materials uploaded by the teacher
+• Announcements published by the teacher
+• Scores released for evaluated work
+
+Section: FRL1004 - BASIC SPANISH - 2026-27
+Teacher: Rafael Gonzalez Macho
+Class code: wv7f2q6
+
+To change your notification settings, open the Classroom app > Settings > Notifications, or reply to this email with "MUTE" and it will be disabled for seven days.
+
+This is a Google Classroom notification. If you no longer want these notifications, you can turn them off in Classroom.
+
+Thanks,
+Google Classroom`
+      }
+    ]
+  },  {
+    from: "Deputy Director International Relations.",
+    subj: "Fwd: Wake Forest University School of Business - MSBA International Program",
+    prev: "Kind Attention: Final Year Students -------- Forwarded message -------- Program: Master of Science in Business Analytics.",
+    time: "25 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/person_blue.png",
+    unread: false,
+    starred: false,
+    attach: "WFUSB MSBA India.pdf",
+    count: 5,
+    thread: [
+      {
+        from: "Deputy Director International Relations.",
+        fromName: "International Relations Office",
+        email: "ir@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        cc: [{ name: "IR coordinator1 SCOPE", email: "irc1.scope@vitap.ac.in" }, { name: "IR coordinator2 SCOPE", email: "irc2.scope@vitap.ac.in" }],
+        date: "25 Nov 2026 at 11:48 AM",
+        time: "25 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All, IR, Shalini, IR, IR coordinator1, IR coordinator2",
+        attachments: [{ name: "WFUSB MSBA India.pdf", src: "icons/wfusb-page1.png" }],
+        attachExtra: ["Program flyer page 2.jpg", "Scholarship grid.xlsx", "MSBA curriculum.pdf", "Application checklist.docx"],
+        body: `Dear Students,
+
+Kind Attention: Final Year Students
+
+We are pleased to share the admissions information for the Master of Science in Business Analytics (MSBA) programme at the Wake Forest University School of Business, Winston-Salem, North Carolina, USA, for the Fall 2027 intake.
+
+Programme highlights
+• 10-month, 30-credit STEM-designated programme
+• Avearge placement of the last three cohorts: 96% within three months of graduation
+• Median starting package: USD 105,000
+• Merit scholarships up to USD 25,000 for deserving applicants
+• Capstone project with corporate partners
+
+Eligibility
+• Students currently in the final year of any B.Tech / BBA / B.Sc. programme
+• Minimum 60% aggregate, no active arrears at the time of application
+• Valid GMAT / GRE / NEET-style scores are optional — the programme is test-optional for VIT-AP applicants
+• TOEFL iBT 90 / IELTS 6.5 or an English-medium certificate from the university
+
+Important dates
+• Round 1 application deadline: 15 January 2027
+• Round 2 application deadline: 1 March 2027
+• Online information session for VIT-AP students: 5 December 2026 at 7:00 PM IST
+
+How to proceed
+1. Download the attached programme flyer (five attachments in total).
+2. Register for the information session through the IR portal.
+3. If you plan to apply, fill the intent form shared by the SCOPE IR coordinator before 10 December 2026.
+
+For queries, write to ir@vitap.ac.in with the subject line "WFUSB MSBA Query" and mention your registration number.
+
+Thanks & Warm Regards
+International Relations Office
+VIT-AP University, Amaravati`
+      }
+    ]
+  },  {
+    from: "Transport Service VIT-AP",
+    subj: "Transport Registration and Fee Payment - Winter Semester 2026-27",
+    prev: "Dear Freshers, Greetings from Transport Services. The registration window for bus routes is now open.",
+    time: "25 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/person_blue.png",
+    unread: false,
+    starred: false,
+    remind: "Remind me tomorrow",
+    count: 2,
+    thread: [
+      {
+        from: "Transport Service VIT-AP",
+        fromName: "Transport Service VIT-AP",
+        email: "transport@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "25 Nov 2026 at 9:15 AM",
+        time: "25 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All",
+        body: `Dear Freshers,
+
+Greetings from Transport Services!
+
+The registration window for the Winter Semester 2026-27 bus services is now open. Students who wish to use the university transport must complete both the route registration and the fee payment before the deadline.
+
+Routes available
+• Route 1 - Vijayawada (Benz Circle, Ramavarappadu, Gollapudi)
+• Route 2 - Guntur (Lakshmipuram, Nallapadu, Arundelpet)
+• Route 3 - Tenali and Mangalagiri
+• Route 4 - Amaravati city circle and Kondapalli
+
+Fee structure
+• Up to 20 km: Rs 9,000 per semester
+• 20 to 40 km: Rs 12,000 per semester
+• Above 40 km: Rs 15,000 per semester
+
+Deadline
+• Registration closes on 30 November 2026 at 5:00 PM
+• Fee payment closes on 2 December 2026 at 11:59 PM
+
+Please note that seats are allocated on a first-come, first-served basis. Students who do not register before the deadline will not be allowed to board from 5 December 2026.
+
+Regards,
+Transport Manager
+VIT-AP University`
+      },
+      {
+        from: "Transport Service VIT-AP",
+        fromName: "Transport Service VIT-AP",
+        email: "transport@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "25 Nov 2026 at 4:40 PM",
+        time: "25 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All",
+        body: `Dear Students,
+
+A gentle reminder — the transport registration window closes on 30 November 2026 at 5:00 PM.
+
+As of today only 68% of the eligible students have completed the route registration. The following routes are close to capacity and will be closed early:
+• Route 1 - Vijayawada (only 24 seats left)
+• Route 4 - Amaravati city circle (only 11 seats left)
+
+If your registration is complete and the fee is pending, please pay through VTOP > Transport > Fee Payment. Registrations without fee payment will be released to the waiting list on 3 December 2026.
+
+Regards,
+Transport Manager
+VIT-AP University`
+      }
+    ]
+  },  {
+    from: "Controller of Examinations",
+    subj: "Fall Semester (2026-27) FAT - Rescheduling of Examinations",
+    prev: "VIT-AP/2026/CoE/Assessment/25 25-11-2026. The FAT scheduled on 27 November 2026 stands rescheduled.",
+    time: "25 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/person_blue.png",
+    unread: false,
+    starred: false,
+    thread: [
+      {
+        from: "Controller of Examinations",
+        fromName: "Controller of Examinations, VIT-AP",
+        email: "coe@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "25 Nov 2026 at 3:05 PM",
+        time: "25 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All",
+        body: `VIT-AP/2026/CoE/Assessment/25 25-11-2026
+
+Circular - Rescheduling of FAT Examinations
+
+Due to unavoidable administrative reasons, the Fall Semester 2026-27 FAT examinations scheduled on 27 November 2026 (Friday) stand rescheduled as follows.
+
+Revised schedule
+• 27 November 2026, FN (9:00 AM to 10:40 AM) -> 5 December 2026, FN
+• 27 November 2026, AN (2:00 PM to 3:40 PM) -> 5 December 2026, AN
+
+All other examinations will be conducted as per the original timetable.
+
+Students are advised to
+• Check their hall ticket again on VTOP after 28 November 2026 for the updated venue.
+• Reach the examination hall 20 minutes before the reporting time.
+• Carry the printed hall ticket and the university ID card.
+
+No further requests for individual rescheduling will be entertained. For clarifications, contact the examination section at coe@vitap.ac.in before 30 November 2026.
+
+Controller of Examinations
+VIT-AP University, Amaravati`
+      }
+    ]
+  },  {
+    from: "Deeksha Saini",
+    subj: "Academic Upskilling & Certification Programme - Mandatory Registration",
+    prev: "Dear Students, All students must complete the upskilling registration on VTOP before 3 December 2026.",
+    time: "25 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/person_blue.png",
+    unread: false,
+    starred: false,
+    remind: "Remind me tomorrow",
+    count: 2,
+    thread: [
+      {
+        from: "Deeksha Saini",
+        fromName: "Deeksha Saini",
+        email: "deeksha.saini@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "25 Nov 2026 at 10:20 AM",
+        time: "25 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All",
+        body: `Dear Students,
+
+All students must complete the registration for the Academic Upskilling & Certification Programme for the Winter Semester 2026-27.
+
+The programme offers the following certification tracks, offered in association with industry partners at no cost to the student:
+• Track A - Cloud Fundamentals (AWS Academy)
+• Track B - Data Analytics with Python (Coursera)
+• Track C - Full Stack Web Development (Meta Blueprint)
+• Track D - Cyber Security Essentials (Cisco Networking Academy)
+• Track E - Business Communication and Aptitude (TCS iON)
+
+Rules
+• Every student must select exactly one track.
+• A minimum of 75% attendance in the track sessions is compulsory.
+• Completion certificates will carry two audit credits in the Winter Semester.
+• Students who fail to register will not be allotted a track and the credits cannot be earned later.
+
+Registration link: VTOP > Student > Upskilling Registration
+Last date: 3 December 2026, 5:00 PM
+
+For assistance, contact the Academic Office in AB-2, Room 214.
+
+Regards,
+Deeksha Saini
+Academic Office, VIT-AP University`
+      },
+      {
+        from: "Deeksha Saini",
+        fromName: "Deeksha Saini",
+        email: "deeksha.saini@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "25 Nov 2026 at 6:30 PM",
+        time: "25 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All",
+        body: `Dear Students,
+
+This is a follow-up to the circular on the Academic Upskilling & Certification Programme.
+
+The most frequently asked questions are answered below.
+
+1. Can I change my track later?
+No. The track is locked once submitted. Choose carefully.
+
+2. Will the sessions clash with my regular classes?
+All track sessions are scheduled on Saturdays and on weekday evenings after 5:30 PM.
+
+3. Is there an examination?
+Yes. Each track ends with a partner certification exam. The exam fee is borne by the university for the first attempt.
+
+4. What happens if I do not register?
+You will be marked as not registered and the audit credits will not appear in your Winter Semester grade sheet.
+
+The registration window closes on 3 December 2026 at 5:00 PM. As of today, 41% of the students have registered.
+
+Regards,
+Deeksha Saini
+Academic Office, VIT-AP University`
+      }
+    ]
+  },  {
+    from: "REGISTRAR VIT-AP",
+    subj: "Circular - Holiday to University for Local Body Elections",
+    prev: "VIT-AP/Regr/HR/2026-27/08 24-11-2026 CIRCULAR. The university will remain closed on 26 November 2026.",
+    time: "24 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/registrar.png",
+    unread: false,
+    starred: false,
+    thread: [
+      {
+        from: "REGISTRAR VIT-AP",
+        fromName: "Registrar, VIT-AP University",
+        email: "registrar@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        cc: [{ name: "All Faculty VITAP", email: "allfaculty@vitap.ac.in" }],
+        date: "24 Nov 2026 at 5:10 PM",
+        time: "24 Nov",
+        avatar: "icons/senders/registrar.png",
+        toLine: "to All",
+        body: `VIT-AP/Regr/HR/2026-27/08 24-11-2026
+
+CIRCULAR
+
+Sub: Declaration of holiday on account of Local Body Elections
+
+The Government of Andhra Pradesh has notified 26 November 2026 (Thursday) as a holiday for all educational institutions in the state in view of the local body elections.
+
+Accordingly, the university will remain closed on 26 November 2026 for all students, teaching and non-teaching staff. The transport services will also not operate on that day.
+
+All classes, laboratory sessions and examinations scheduled on 26 November 2026 stand cancelled and will be rescheduled by the respective schools. The revised dates will be communicated by the course faculty.
+
+Hostel messes will function as usual for outstation students.
+
+All are advised to note the above and act accordingly.
+
+Registrar
+VIT-AP University, Amaravati`
+      }
+    ]
+  },  {
+    from: "Google",
+    subj: "Security alert",
+    prev: "A new sign-in on Windows aditya.24bce7123@vitapstudent.ac.in",
+    time: "24 Nov",
+    cat: "Updates",
+    avatar: "icons/senders/google_g.png",
+    unread: false,
+    starred: false,
+    thread: [
+      {
+        from: "Google",
+        fromName: "Google",
+        email: "no-reply@accounts.google.com",
+        to: [{ name: "SAI ADITYA REDDY SIRIGIRI 24BCE7123", email: "aditya.24bce7123@vitapstudent.ac.in" }],
+        date: "24 Nov 2026 at 8:12 PM",
+        time: "24 Nov",
+        avatar: "icons/senders/google_g.png",
+        toLine: "to me",
+        body: `A new sign-in on Windows
+
+aditya.24bce7123@vitapstudent.ac.in
+Your Google Account was just signed in to from a new Windows device. You're getting this email to make sure it was you.
+
+Device: Windows
+Time: 24 November 2026, 8:12 PM (IST)
+Near: Amaravati, Andhra Pradesh, India
+Browser: Chrome
+
+If this was you, you don't need to do anything.
+
+If you don't recognise this activity, someone else may be using your account. Review the activity and secure your account:
+https://myaccount.google.com/notifications
+
+You can also see security activity at https://myaccount.google.com/notifications
+
+You received this email to let you know about important changes to your Google Account and services.
+(c) 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA`
+      }
+    ]
+  },  {
+    from: "REGISTRAR VIT-AP",
+    subj: "Circular - List of Holidays for Calendar Year 2027",
+    prev: "VIT-AP/Regr/HR/2026-27/11 30-11-2026 CIRCULAR. The list of holidays for 2027 is enclosed.",
+    time: "30 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/registrar.png",
+    unread: false,
+    starred: false,
+    thread: [
+      {
+        from: "REGISTRAR VIT-AP",
+        fromName: "Registrar, VIT-AP University",
+        email: "registrar@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "30 Nov 2026 at 11:00 AM",
+        time: "30 Nov",
+        avatar: "icons/senders/registrar.png",
+        toLine: "to All",
+        body: `VIT-AP/Regr/HR/2026-27/11 30-11-2026
+
+CIRCULAR
+
+Sub: List of holidays for the Calendar Year 2027
+
+The following days will be observed as holidays in the university during the calendar year 2027.
+
+1 January 2027 - New Year's Day
+14 January 2027 - Bhogi
+15 January 2027 - Sankranti
+26 January 2027 - Republic Day
+4 March 2027 - Holi
+19 March 2027 - Ugadi
+2 April 2027 - Good Friday
+14 April 2027 - Dr. B. R. Ambedkar Jayanti
+1 May 2027 - May Day
+15 August 2027 - Independence Day
+2 October 2027 - Gandhi Jayanti
+20 October 2027 - Vijayadasami
+1 November 2027 - Andhra Pradesh Formation Day
+25 December 2027 - Christmas
+
+Note
+• If any of the above dates is declared a working day by the Government of Andhra Pradesh, the university will follow the government order.
+• Semester examinations will not be scheduled on the above dates.
+• The list of restricted holidays will be circulated separately by the Human Resources department.
+
+Registrar
+VIT-AP University, Amaravati`
+      }
+    ]
+  },  {
+    from: "Transport Manager",
+    subj: "Extension of Transport Registration Deadline",
+    prev: "Dear Students, This is to inform you that the transport registration deadline is extended to 4 December 2026.",
+    time: "30 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/person_blue.png",
+    unread: false,
+    starred: false,
+    remind: "Remind me on Thu, 3 Dec",
+    thread: [
+      {
+        from: "Transport Manager",
+        fromName: "Transport Manager",
+        email: "transport@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "30 Nov 2026 at 10:05 AM",
+        time: "30 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All",
+        body: `Dear Students,
+
+This is to inform you that the deadline for the Winter Semester 2026-27 transport registration has been extended.
+
+Revised deadlines
+• Route registration: 4 December 2026, 5:00 PM
+• Fee payment: 6 December 2026, 11:59 PM
+
+This extension has been granted following multiple requests from students who were unable to complete the payment because of bank holidays on 27 and 28 November 2026.
+
+Please note
+• The extension applies to all four routes.
+• Seats will still be allotted on a first-come, first-served basis.
+• Students who registered but did not pay will be placed on the waiting list after 6 December 2026.
+• Bus passes will be issued from the transport office in AB-1 from 7 December 2026.
+
+Regards,
+Transport Manager
+VIT-AP University`
+      }
+    ]
+  },  {
+    from: "Im mad Murali Krishna",
+    subj: "INC certificate evalution reg join at 7PM on the group",
+    prev: "Dear all Join in the watsapp group https://chat.whatsapp.com/INC2026-cert",
+    time: "30 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/person_grey.png",
+    unread: false,
+    starred: false,
+    count: 2,
+    thread: [
+      {
+        from: "Im mad Murali Krishna",
+        fromName: "Im mad Murali Krishna",
+        email: "murali.krishna@vitap.ac.in",
+        to: [{ name: "INC Project Students", email: "inc.projects@vitap.ac.in" }],
+        date: "30 Nov 2026 at 2:15 PM",
+        time: "30 Nov",
+        avatar: "icons/senders/person_grey.png",
+        toLine: "to INC Projects",
+        body: `Dear all,
+
+Join in the watsapp group https://chat.whatsapp.com/INC2026-cert
+
+The INC (Indian National Cadet / Innovation Certificate) evaluation registrations are open. Everyone who has completed the project work must join the group and register before the evaluation slot booking closes.
+
+What you must bring on the evaluation day
+• Project report, spiral bound, signed by the guide
+• Working demonstration or a recorded video of the demonstration
+• Plagiarism report (Turnitin summary page)
+• Attendance sheet with the guide's signature
+
+Slots
+• 7:00 PM to 8:30 PM, all this week
+• Venue: AB-3, Room 305
+
+Anyone who does not register by 3 December 2026 will be scheduled in the make-up round in the last week of December, which carries a penalty of 10% of the evaluation marks.
+
+Regards,
+Murali Krishna`
+      },
+      {
+        from: "Im mad Murali Krishna",
+        fromName: "Im mad Murali Krishna",
+        email: "murali.krishna@vitap.ac.in",
+        to: [{ name: "INC Project Students", email: "inc.projects@vitap.ac.in" }],
+        date: "30 Nov 2026 at 6:52 PM",
+        time: "30 Nov",
+        avatar: "icons/senders/person_grey.png",
+        toLine: "to INC Projects",
+        body: `Dear all,
+
+Reminder for tonight's session at 7:00 PM.
+
+Agenda
+1. Evaluation pattern and marking scheme walkthrough
+2. Slot booking (the link opens at 7:15 PM sharp)
+3. Doubts on the report format
+
+Please keep the project report as a single PDF named as INC_<RegistrationNumber>.pdf and upload it to the group before your slot.
+
+If you cannot attend tonight, the recording will be shared in the same group tomorrow morning.
+
+Regards,
+Murali Krishna`
+      }
+    ]
+  },  {
+    from: "Dean SCOPE",
+    subj: "Important : SCOPE_NPTEL_Course_List_FALL_2026",
+    prev: "On Thu, Jul 23, 2026 at 6:21 PM Dean SCOPE wrote: Dear Students, the NPTEL course list for Fall 2026 is attached.",
+    time: "30 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/dean.png",
+    unread: false,
+    starred: false,
+    attach: "SCOPE_NPTEL_Course_List_FALL_2026.pdf",
+    count: 3,
+    thread: [
+      {
+        from: "Dean SCOPE",
+        fromName: "Dean, SCOPE",
+        email: "dean.scope@vitap.ac.in",
+        to: [{ name: "All Students SCOPE", email: "scope.students@vitap.ac.in" }],
+        date: "23 Jul 2026 at 6:21 PM",
+        time: "23 Jul",
+        avatar: "icons/senders/dean.png",
+        toLine: "to All SCOPE",
+        body: `Dear Students,
+
+Please find attached the list of NPTEL courses approved by the School of Computer Science and Engineering (SCOPE) for the Fall 2026 semester.
+
+Key points
+• Only the courses in the attached list will be counted towards the NPTEL credit transfer.
+• A student may register for a maximum of two courses in a semester.
+• The minimum score for credit transfer is 55% with an Elite certificate, or 60% without it.
+• The registration fee is borne by the student; the university refunds it on successful credit transfer.
+
+The last date to complete the NPTEL registration is 4 August 2026. Students who register without informing the school office will not be considered for credit transfer.
+
+Regards,
+Dean, SCOPE
+VIT-AP University`
+      },
+      {
+        from: "Dean SCOPE",
+        fromName: "Dean, SCOPE",
+        email: "dean.scope@vitap.ac.in",
+        to: [{ name: "All Students SCOPE", email: "scope.students@vitap.ac.in" }],
+        date: "30 Nov 2026 at 9:30 AM",
+        time: "30 Nov",
+        avatar: "icons/senders/dean.png",
+        toLine: "to All SCOPE",
+        body: `Dear Students,
+
+This is a final reminder regarding the NPTEL credit transfer for the Fall 2026 semester.
+
+Only 212 students have submitted the applied-for course details so far. Any student who has registered on the NPTEL portal but has not submitted the details to the school office must do so immediately.
+
+For the credit transfer application you must submit
+• NPTEL registration confirmation (PDF)
+• Course name and course code from the attached approved list
+• Progress score screenshot at the time of the final assignment
+• Soft copy of the certificate after the result is declared
+
+Submit to the SCOPE academic office, AB-2, Room 118, or email scope.academics@vitap.ac.in before 5 December 2026.
+
+Regards,
+Dean, SCOPE
+VIT-AP University`
+      },
+      {
+        from: "Dean SCOPE",
+        fromName: "Dean, SCOPE",
+        email: "dean.scope@vitap.ac.in",
+        to: [{ name: "All Students SCOPE", email: "scope.students@vitap.ac.in" }],
+        date: "30 Nov 2026 at 4:20 PM",
+        time: "30 Nov",
+        avatar: "icons/senders/dean.png",
+        toLine: "to All SCOPE",
+        body: `Dear Students,
+
+The consolidated NPTEL credit transfer list has been prepared and the attached document has been updated with the final approved course codes.
+
+Please check your name, registration number and course code in the list shared with your class representative. Errors must be reported to the academic office before 7 December 2026. After that date, no corrections will be possible for this semester.
+
+Regards,
+Dean, SCOPE
+VIT-AP University`
+      }
+    ]
+  },  {
+    from: "Deputy Director, Student Welfare",
+    subj: "Mandatory Participation & Registration - Student Welfare Orientation",
+    prev: "Dear All, Reminder As per the directions of the Vice Chancellor, the orientation is mandatory for all first year students.",
+    time: "30 Nov",
+    cat: "Primary",
+    avatar: "icons/senders/person_blue.png",
+    unread: true,
+    starred: false,
+    thread: [
+      {
+        from: "Deputy Director, Student Welfare",
+        fromName: "Deputy Director, Student Welfare",
+        email: "welfare@vitap.ac.in",
+        to: [{ name: "All First Year Students", email: "firstyear@vitap.ac.in" }],
+        date: "30 Nov 2026 at 5:45 PM",
+        time: "30 Nov",
+        avatar: "icons/senders/person_blue.png",
+        toLine: "to All First Year",
+        body: `Dear All,
+
+Reminder
+
+As per the directions of the Vice Chancellor, participation in the Student Welfare Orientation is mandatory for all first year students.
+
+Schedule
+• Date: 4 December 2026 (Friday)
+• Reporting time: 9:30 AM
+• Venue: Dr. A. P. J. Abdul Kalam Auditorium
+• Duration: 9:30 AM to 1:00 PM
+
+Sessions covered
+1. Anti-ragging policy and the university code of conduct
+2. Mental health support and counselling services available on campus
+3. Student grievance redressal - how to raise and track a complaint
+4. Scholarships, fee waivers and financial assistance
+5. Clubs, chapters and the student council
+
+Registration
+Every student must register with their registration number on VTOP > Student Welfare > Orientation Registration before 2 December 2026, 5:00 PM.
+
+Attendance will be recorded through the biometric system at the auditorium entrance. Students who do not attend will have to appear for a make-up session and a written undertaking will be collected.
+
+Regards,
+Deputy Director, Student Welfare
+VIT-AP University`
+      }
+    ]
+  }
+];
+
