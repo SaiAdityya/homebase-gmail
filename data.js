@@ -115,6 +115,7 @@ AWS Training and Certification`
     time: "1 Dec",
     cat: "Primary",
     avatar: "icons/senders/iiec.png",
+    attach: "Corrigendum_Call_for_Proposals.pdf",
     unread: false,
     body: `Dear All,
 

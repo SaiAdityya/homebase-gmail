@@ -70,8 +70,9 @@
   }
 
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html, body { height:100%; }
+  html, body { height:100%; width:100%; overflow:hidden; overscroll-behavior-y:none; }
   body {
+    position: fixed; inset: 0;
     font-family: "Google Sans Flex", "Roboto", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
     background: var(--surface);
     color: var(--on-surface);
@@ -85,11 +86,23 @@
   input, textarea { font: inherit; color: var(--on-surface); user-select:text; -webkit-user-select:text; }
   svg { display:block; }
 
-  #app { height: 100dvh; min-height: -webkit-fill-available; display:flex; flex-direction:column; }
+  /* The inbox is one natural scrolling surface. The search bar belongs to the
+     content, so it scrolls away exactly like Gmail instead of leaving a fixed
+     empty band above the messages. */
+  #app {
+    height: 100dvh; min-height: -webkit-fill-available;
+    overflow-x: hidden; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    background: var(--surface-lowest);
+  }
 
-  /* ===== Top app bar ===== */
+  /* ===== Top app bar (scrolls with the inbox) ===== */
   .appbar {
-    padding: calc(env(safe-area-inset-top) + 55px) 16px 8px;
+    /* On a Home Screen app env(safe-area-inset-top) is already ~47px.
+       Adding a second 55px header offset creates the blank band. Keep the
+       Gmail reference's 55px top rhythm, while still clearing taller notches. */
+    padding: max(55px, calc(env(safe-area-inset-top) + 8px)) 16px 8px;
     background: var(--surface);
     display: flex; align-items: center;
     position: relative; z-index: 20;
@@ -139,18 +152,22 @@
 
   /* ===== Gmail flat inbox ===== */
   #listWrap {
-    flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column;
+    position: relative;
     margin: 0 8px;
   }
   .inbox-title {
-    flex-shrink: 0; height: 47px; padding: 24px 14px 0 11px; background: transparent;
+    height: 47px; padding: 24px 14px 0 11px; background: var(--surface);
     color: var(--on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 400;
   }
   #listShell {
-    flex: 1; min-height: 0; border-radius: 26px; overflow: hidden; background: var(--surface-lowest);
+    min-height: calc(100dvh - 47px);
+    border-radius: 26px; overflow: hidden; background: var(--surface-lowest);
+    transform: translateZ(0); -webkit-transform: translateZ(0);
   }
-  #list { height:100%; overflow-y:auto; -webkit-overflow-scrolling:touch; padding: 0 0 68px; }
-  #list::after { content:""; display:block; height:130px; }
+  #list { overflow: visible; padding: 0; }
+  /* Enough scrollable tail to clear the search header while retaining room
+     above the fixed bottom navigation. */
+  #list::after { content:""; display:block; height:calc(env(safe-area-inset-bottom) + 150px); }
   .card {
     position: relative;
     background: var(--surface-lowest);
@@ -175,25 +192,40 @@
   }
   .disc { width: 40px; height: 40px; min-width: 40px; }
   .disc img { width: 40px; height: 40px; object-fit: cover; display: block; border-radius: 50%; }
-  .cbody { flex:1; min-width:0; position: relative; padding-right: 38px; }
-  .crow1 { display:flex; align-items:flex-start; gap:3px; min-height: 16px; height: 16px; }
+  .cbody { flex:1; min-width:0; position: relative; padding-right: 0; }
+  .crow1 { display:flex; align-items:center; gap:4px; min-height: 16px; height: 16px; }
   .from { font-size: 12px; font-weight: 500; color: var(--on-surface); flex:1; min-width:0;
     line-height: 16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 2px; }
   .card.unread .from { font-weight: 600; color: #e3e3e3; }
   .time { font-size: 10px; color: var(--on-surface-variant); flex-shrink:0; font-weight: 400; line-height: 16px; white-space: nowrap; }
   .card.unread .time { color: var(--on-surface-variant); font-weight: 400; }
-  .star { position:absolute; right:0; top:-12px; flex-shrink:0; color: #8e918f; padding: 0; margin: 0;
-    width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+  .star { flex:0 0 20px; width: 20px; height: 20px; color: #8e918f; padding: 0; margin: 0 -2px 0 0;
+    display: grid; place-items: center; border-radius: 50%; position: relative; z-index: 2; }
+  .star::before { content:""; position:absolute; inset:-11px; }
+  .star svg { width: 18px; height: 18px; display:block; pointer-events:none; }
   .star.on { color: var(--star); }
-  .star:active { transform: scale(1.2); }
+  .star:active { transform: scale(1.18); }
   .subj { font-size: 12.5px; line-height: 17px; margin-top: 1px; color: var(--on-surface); font-weight: 400;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right: 2px; }
   .card.unread .subj { font-weight: 600; color: #e3e3e3; }
   .prev { font-size: 12px; color: #c4c7c5; margin-top: 3px; line-height: 16px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .prev.unread { color: #c4c7c5; font-weight: 400; }
-  .clip { display:inline-flex; align-items:center; gap:5px; margin-top: 3px; font-size: 10px; font-weight:400;
-    color: #c4c7c5; background: transparent; border: 1px solid #5f6368; border-radius: 5px; padding: 1px 6px; line-height: 14px; }
+  /* Gmail places labels/attachments on the metadata line instead of adding
+     another line below the snippet. This prevents clipping in fixed rows. */
+  .meta-row { display:flex; align-items:center; min-width:0; height:22px; margin-top:4px; padding-right:2px; }
+  .meta-row .prev { flex:1; min-width:0; margin:0 0 0 8px; line-height:16px; }
+  .clip { display:flex; align-items:center; gap:5px; width:fit-content; max-width:100%;
+    height:20px; margin:0; padding:0 7px;
+    font-size: 10px; font-weight:400; color: var(--on-surface-variant);
+    background: transparent; border: 1px solid var(--outline-variant);
+    border-radius: 5px; line-height:18px; white-space:nowrap; overflow:hidden; }
+  .clip.tag { max-width:min(100%, 190px); }
+  .clip.attach { height:22px; padding:0 8px 0 6px; gap:5px; border-radius:7px;
+    background:var(--surface-container); border-color:transparent;
+    color:var(--on-surface); font-size:10.5px; line-height:20px; }
+  .clip span { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .clip .clip-icon { flex-shrink:0; width:13px; height:13px; color:var(--on-surface-variant); }
 
   .empty { text-align:center; color: var(--on-surface-variant); padding: 90px 24px; font-size: 15px; }
   .empty .big { font-size: 52px; margin-bottom: 14px; }
@@ -597,7 +629,21 @@
   var LABEL_FOLDERS = ["Important","Scheduled","Spam","Trash"];
 
   function load(){
-    try { var d = JSON.parse(localStorage.getItem("gmail_m3_v3")); if (d && d.mails) return d; } catch(e){}
+    try {
+      var d = JSON.parse(localStorage.getItem("gmail_m3_v3"));
+      if (d && d.mails) {
+        d.mails = d.mails.map(function(m){
+          var seed = SEED[m.id];
+          if (!seed) return m;
+          return Object.assign({}, m, {
+            avatar: m.avatar || seed.avatar,
+            attach: m.attach !== undefined ? m.attach : seed.attach,
+            tag: m.tag !== undefined ? m.tag : seed.tag
+          });
+        });
+        return d;
+      }
+    } catch(e){}
     try { localStorage.removeItem("gmail_m3_v1"); localStorage.removeItem("gmail_m3_v2"); } catch(e){}
     var mails = SEED.map(function(m,i){ return Object.assign({id:i, unread: i<4, archived:false, sent:false, starred: false, trash:false}, m); });
     return { mails: mails, cat: "Primary", nextId: mails.length, folder: "Inbox" };
@@ -655,8 +701,8 @@
     });
   }
 
-  var STAR = '<svg class="star" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m12 17.27 5.18 3.13-1.39-5.81L20.5 9.7l-5.95-.51L12 3.5 9.45 9.19 3.5 9.7l4.71 4.89-1.39 5.81L12 17.27Z"></path></svg>';
-  var STAR_OFF = '<svg class="star" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 17.27 5.18 3.13-1.39-5.81L20.5 9.7l-5.95-.51L12 3.5 9.45 9.19 3.5 9.7l4.71 4.89-1.39 5.81L12 17.27Z"></path></svg>';
+  var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 17.27 5.18 3.13-1.39-5.81L20.5 9.7l-5.95-.51L12 3.5 9.45 9.19 3.5 9.7l4.71 4.89-1.39 5.81L12 17.27Z"></path></svg>';
+  var STAR_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 17.27 5.18 3.13-1.39-5.81L20.5 9.7l-5.95-.51L12 3.5 9.45 9.19 3.5 9.7l4.71 4.89-1.39 5.81L12 17.27Z"></path></svg>';
 
   function renderList(){
     var mails = visibleMails();
@@ -667,16 +713,21 @@
       return;
     }
     $("list").innerHTML = mails.map(function(m){
-      return '<div class="card'+(m.unread?" unread":"")+'" data-id="'+m.id+'">'+
+      return '<div class="card'+(m.unread?" unread":"")+((m.attach||m.tag)?" has-meta":"")+'" data-id="'+m.id+'">'+
         '<div class="disc" style="background:'+colorFor(m.from)+'">'+(m.avatar?'<img src="'+esc(m.avatar)+'" alt="">':initials(m.from))+'</div>'+
         '<div class="cbody">'+
           '<div class="crow1"><div class="from">'+esc(m.from)+'</div>'+
             '<div class="time">'+esc(m.time)+'</div>'+
             '<button class="star'+(m.starred?" on":"")+'" data-star="'+m.id+'">'+(m.starred?STAR:STAR_OFF)+'</button></div>'+
           '<div class="subj">'+esc(m.subj)+'</div>'+
-          '<div class="prev'+(m.unread?" unread":"")+'">'+esc(m.prev)+'</div>'+
-          (m.attach?'<div class="clip">📎 '+esc(m.attach)+'</div>':"")+
-          (m.tag?'<div class="clip">'+esc(m.tag)+'</div>':"")+
+          ((m.attach||m.tag)
+            ? '<div class="meta-row">'+
+                (m.attach
+                  ? '<div class="clip attach"><svg class="clip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.6-8.9 8.9a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7l-9.6 9.6a2 2 0 0 1-2.8-2.8l8.9-8.9"></path></svg><span>'+esc(m.attach)+'</span></div>'
+                  : '<div class="clip tag"><span>'+esc(m.tag)+'</span></div>'+
+                    '<div class="prev'+(m.unread?" unread":"")+'">'+esc(m.prev)+'</div>')+
+              '</div>'
+            : '<div class="prev'+(m.unread?" unread":"")+'">'+esc(m.prev)+'</div>')+
         '</div></div>';
     }).join("");
     Array.prototype.forEach.call($("list").querySelectorAll(".card"), function(r){
@@ -824,45 +875,26 @@
   ["cTo","cSub"].forEach(function(id){ $(id).addEventListener("input", checkSend); });
   $("replyBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) openCompose({to:m.from.replace(/^To: /,""), subj:"Re: "+m.subj.replace(/^Re: /,""), body:"\n\nOn "+m.time+", "+m.from+" wrote:\n> "+m.body.split("\n").join("\n> ")}); };
   $("fwdBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) openCompose({to:"", subj:"Fwd: "+m.subj.replace(/^Fwd: /,""), body:"\n\n---------- Forwarded message ----------\nFrom: "+m.from+"\nSubject: "+m.subj+"\n\n"+m.body}); };
-  $("tabMail").onclick = function(){ closeDetail(); $("list").scrollTop=0; };
+  $("tabMail").onclick = function(){ closeDetail(); $("app").scrollTo({top:0, behavior:"smooth"}); };
   $("tabChat").onclick = function(){ toast("Google Chat"); };
   $("tabMeet").onclick = function(){ toast("Google Meet"); };
   $("reminderBtn").onclick = function(){ toast("Reminder set for Thu, 24 Dec"); };
   $("search").addEventListener("input", function(e){ query=e.target.value.trim(); renderList(); });
 
-  // Pull to refresh
-  var ptr=$("ptr"), list=$("list"), startY=0, pulling=false;
-  list.addEventListener("touchstart", function(e){ if (list.scrollTop<=0){ startY=e.touches[0].clientY; pulling=true; } }, {passive:true});
-  list.addEventListener("touchmove", function(e){
-    if (!pulling) return;
-    var dy=e.touches[0].clientY-startY;
-    if (dy>0 && list.scrollTop<=0){ ptr.style.height=Math.min(dy*0.5,70)+"px"; }
-  }, {passive:true});
-  list.addEventListener("touchend", function(){
-    if (!pulling) return;
-    pulling=false;
-    if (parseInt(ptr.style.height)||0 > 44){ ptr.classList.add("loading"); ptr.style.height="56px";
-      setTimeout(function(){ ptr.classList.remove("loading"); ptr.style.height="0px"; renderAll(); toast("Inbox up to date"); },800);
-    } else ptr.style.height="0px";
-  });
+  // The app bar scrolls away with #app. Keep the legacy pull-to-refresh node
+  // inert so overscroll can never introduce a blank band above the search bar.
+  var ptr=$("ptr");
+  if (ptr) ptr.style.display="none";
 
-  // Install hint
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  var standalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
-  if (false && isIOS && !standalone && !localStorage.getItem("hint_dismissed_m3")){
-    setTimeout(function(){ $("installHint").style.display="block"; },1400);
-  }
-  function hideHint(){ $("installHint").style.display="none"; localStorage.setItem("hint_dismissed_m3","1"); }
-  $("hintX").onclick = hideHint;
-  setTimeout(function(){ if($("installHint").style.display==="block") hideHint(); }, 14000);
-
+  // Restore offline support after the shell has rendered.
   if ("serviceWorker" in navigator){
     window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
-      reg.update().catch(function(){});
-    }).catch(function(){});
-  });
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function(reg){
+        reg.update().catch(function(){});
+      }).catch(function(){});
+    });
   }
+
   renderAll();
 })();
 </script>
