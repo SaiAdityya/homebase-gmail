@@ -1,4 +1,4 @@
-const CACHE = "gmail-m3-v15";
+const CACHE = "gmail-m3-v16";
 const ASSETS = [
   "./",
   "./index.html",

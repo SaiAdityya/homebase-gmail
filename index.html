@@ -157,9 +157,9 @@
   /* ===== Gmail flat inbox ===== */
   #listWrap {
     position: relative;
-    margin: 0 8px;          /* the inbox tray is inset 8px from both edges */
+    margin: 0;              /* the tray is full-bleed; the cards sit inset inside it */
     padding-top: 0;
-    background: var(--surface);   /* lighter page shows the card gaps */
+    background: var(--surface);   /* lighter surface frames every card */
   }
   .inbox-title {
     height: 47px; padding: 22px 6px 0 16px; background: transparent;
@@ -178,7 +178,7 @@
     position: relative;
     background: var(--surface-lowest);
     border-radius: 8px;              /* Gmail's gently rounded conversation cards */
-    margin: 0;
+    margin: 0 8px;                   /* 8px grey gutter on each side, as in Gmail */
     padding: 12px 0 0 16px;          /* avatar starts 16px inside the card */
     min-height: 76.6667px;
     height: 76.6667px;
@@ -187,7 +187,7 @@
     overflow: visible;
     border: 0;
   }
-  /* only a hairline of page colour between cards, as in the reference */
+  /* only a hairline of surface between cards, as in the reference */
   .card + .card { margin-top: 2px; height: 76.6667px; min-height: 76.6667px; }
   .card.unread { background: var(--surface-lowest); }
   .card:active { filter: brightness(1.18); }
@@ -1130,7 +1130,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v15";
+  var BUILD = "gmail-m3-v16";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
