@@ -320,21 +320,23 @@
   .mhead { display:flex; align-items:center; gap: 10px; }
   .mhead .disc { width: 40px; height: 40px; font-size: 15px; }
   .mhead .meta { flex: 1; min-width: 0; }
-  .mhead .nm { display:flex; align-items:baseline; gap: 8px; font-size: 15px;
-    font-weight: 500; color: var(--on-surface); min-width: 0; }
+  .mhead .nm { display:flex; align-items:baseline; gap: 7px; font-size: 13px;
+    line-height: 18px; font-weight: 500; color: var(--on-surface); min-width: 0; }
   .mhead .nm .sender { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mhead .nm .time { font-size: 12.5px; font-weight: 400; color: var(--on-surface-variant);
-    flex-shrink: 0; }
+  .mhead .nm .time { font-size: 11.5px; line-height: 18px; font-weight: 400;
+    color: var(--on-surface-variant); flex-shrink: 0; }
   .mhead .sub { display:flex; align-items:center; gap: 4px; font-size: 13px;
     color: var(--on-surface-variant); margin-top: 3px; min-width: 0; }
   .mhead .sub .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mact { display:flex; align-items:center; gap: 0; flex-shrink: 0; margin-left: 2px; }
+  .mact { display:flex; align-items:center; gap: 15px; flex-shrink: 0; margin-left: 2px; margin-right: -3px; }
   /* Gmail keeps the expand chevron inline at the end of the "to ..." line */
-  .subrow { display:flex; align-items:center; gap: 2px; padding-left: 50px; margin-top: 1px; }
-  .subrow .who { flex: 0 1 auto; min-width: 0; font-size: 13px; color: var(--on-surface-variant);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
-  .subrow .toggle-btn { width: 26px; height: 26px; margin-left: -2px; display:grid; place-items:center;
+  .subrow { display:flex; align-items:center; gap: 1px; padding-left: 50px; margin-top: 0; height: 18px; }
+  .subrow .who { flex: 0 1 auto; min-width: 0; font-size: 11.5px; line-height: 18px;
+    color: var(--on-surface-variant); white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; text-align: left; }
+  .subrow .toggle-btn { width: 18px; height: 18px; margin-left: 1px; display:grid; place-items:center;
     color: var(--on-surface-variant); flex-shrink: 0; }
+  .subrow .toggle-btn svg { width: 14px; height: 14px; }
   .mact button { width: 30px; height: 32px; border-radius: 50%; display:grid; place-items:center;
     color: var(--on-surface); flex-shrink: 0; }
   .mact button:active { background: rgba(127,127,127,.2); }
@@ -1378,7 +1380,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v23";
+  var BUILD = "gmail-m3-v24";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
