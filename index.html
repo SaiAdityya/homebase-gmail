@@ -393,9 +393,15 @@
     font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
   .att-viewer .av-spacer { width: 44px; flex: 0 0 auto; }
   .att-viewer .av-stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
-    overflow: auto; padding: 4px 0; }
+    overflow: hidden; padding: 4px 0; touch-action: none; position: relative; }
   .att-viewer .av-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto;
-    object-fit: contain; display: block; margin: auto; }
+    object-fit: contain; display: block; margin: auto; transform-origin: center center;
+    transition: transform .12s ease-out; will-change: transform; -webkit-user-select: none; user-select: none; }
+  .att-viewer .av-stage img.dragging { transition: none; }
+  .att-viewer .av-zoom { position: absolute; right: 14px; bottom: 10px; background: rgba(32,33,36,.86);
+    color: #e3e3e3; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 12px;
+    opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .att-viewer .av-zoom.show { opacity: 1; }
   .att-viewer .av-actions { flex: 0 0 auto; display: flex; justify-content: space-around;
     align-items: flex-start; gap: 4px; padding: 14px 10px calc(env(safe-area-inset-bottom) + 20px);
     background: #000; }
@@ -754,7 +760,7 @@
     <div class="av-title" id="avTitle">Image</div>
     <div class="av-spacer"></div>
   </div>
-  <div class="av-stage"><img id="avImg" alt=""></div>
+  <div class="av-stage"><img id="avImg" alt=""><div class="av-zoom" id="avZoom">1 ×</div></div>
   <div class="av-actions">
     <button id="avDownload">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg>
@@ -1095,9 +1101,127 @@
     document.body.classList.add("av-open");
     $("avClose").focus();
   }
+  /* ---- pinch zoom, double-tap zoom, drag to pan ---- */
+  var ZOOM = { scale:1, min:1, max:6, x:0, y:0, base:1 };
+  function applyZoom(animate){
+    var img = $("avImg"); if (!img) return;
+    ZOOM.scale = Math.min(ZOOM.max, Math.max(ZOOM.min, ZOOM.scale));
+    clampPan();
+    img.classList.toggle("dragging", !animate);
+    img.style.transform = "translate(" + ZOOM.x + "px," + ZOOM.y + "px) scale(" + ZOOM.scale + ")";
+    var badge = $("avZoom");
+    if (badge){
+      badge.textContent = ZOOM.scale.toFixed(1).replace(/\.0$/, "") + "\u00a0\u00d7";
+      badge.classList.toggle("show", ZOOM.scale > 1.01);
+    }
+  }
+  function clampPan(){
+    var stage = document.querySelector(".att-viewer .av-stage");
+    var img = $("avImg");
+    if (!stage || !img) return;
+    var sw = stage.clientWidth, sh = stage.clientHeight;
+    var iw = img.clientWidth * ZOOM.scale, ih = img.clientHeight * ZOOM.scale;
+    var maxX = Math.max(0, (iw - sw) / 2);
+    var maxY = Math.max(0, (ih - sh) / 2);
+    ZOOM.x = Math.min(maxX, Math.max(-maxX, ZOOM.x));
+    ZOOM.y = Math.min(maxY, Math.max(-maxY, ZOOM.y));
+  }
+  function resetZoom(){ ZOOM.scale = 1; ZOOM.x = 0; ZOOM.y = 0; applyZoom(true); }
+  function zoomAt(clientX, clientY, targetScale){
+    var stage = document.querySelector(".att-viewer .av-stage");
+    if (!stage) return;
+    var r = stage.getBoundingClientRect();
+    var cx = clientX - r.left - r.width / 2;
+    var cy = clientY - r.top - r.height / 2;
+    var next = Math.min(ZOOM.max, Math.max(ZOOM.min, targetScale));
+    var ratio = next / ZOOM.scale;
+    ZOOM.x = (ZOOM.x - cx) * ratio + cx;
+    ZOOM.y = (ZOOM.y - cy) * ratio + cy;
+    ZOOM.scale = next;
+    applyZoom(false);
+  }
+  function wireZoom(){
+    var stage = document.querySelector(".att-viewer .av-stage");
+    if (!stage) return;
+    var pts = {}, startDist = 0, startScale = 1, startX = 0, startY = 0, panning = false;
+    var lastTap = 0, moved = false;
+
+    function ids(){ return Object.keys(pts); }
+    function dist(){
+      var k = ids(); if (k.length < 2) return 0;
+      var a = pts[k[0]], b = pts[k[1]];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+    function mid(){
+      var k = ids(); if (k.length < 2) return { x:0, y:0 };
+      var a = pts[k[0]], b = pts[k[1]];
+      return { x:(a.x + b.x) / 2, y:(a.y + b.y) / 2 };
+    }
+
+    stage.addEventListener("pointerdown", function(e){
+      pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+      try { stage.setPointerCapture(e.pointerId); } catch(err){}
+      if (ids().length === 2){
+        startDist = dist(); startScale = ZOOM.scale; moved = true;
+      } else {
+        startX = ZOOM.x - e.clientX; startY = ZOOM.y - e.clientY;
+        panning = ZOOM.scale > 1.01;
+        moved = false;
+      }
+    });
+
+    stage.addEventListener("pointermove", function(e){
+      if (!pts[e.pointerId]) return;
+      pts[e.pointerId] = { x:e.clientX, y:e.clientY };
+      if (ids().length >= 2){
+        var d = dist();
+        if (startDist > 0){
+          var m = mid();
+          zoomAt(m.x, m.y, startScale * (d / startDist));
+        }
+        moved = true;
+        return;
+      }
+      if (panning){
+        ZOOM.x = e.clientX + startX;
+        ZOOM.y = e.clientY + startY;
+        applyZoom(false);
+        moved = true;
+      }
+    });
+
+    function end(e){
+      delete pts[e.pointerId];
+      if (Object.keys(pts).length === 0){
+        if (ZOOM.scale < 1.02) resetZoom();
+        panning = false;
+      }
+    }
+    stage.addEventListener("pointerup", end);
+    stage.addEventListener("pointercancel", end);
+
+    /* double tap / double click toggles 1x <-> 2.5x at the tapped point */
+    stage.addEventListener("click", function(e){
+      var now = Date.now();
+      if (now - lastTap < 320 && !moved){
+        if (ZOOM.scale > 1.01) resetZoom();
+        else zoomAt(e.clientX, e.clientY, 2.5);
+        lastTap = 0;
+      } else {
+        lastTap = now;
+      }
+    });
+    /* wheel / trackpad zoom (desktop + pinch on some browsers) */
+    stage.addEventListener("wheel", function(e){
+      if (!e.ctrlKey && Math.abs(e.deltaY) < 2) return;
+      e.preventDefault();
+      zoomAt(e.clientX, e.clientY, ZOOM.scale * (e.ctrlKey ? Math.exp(-e.deltaY / 120) : Math.exp(-e.deltaY / 400)));
+    }, { passive:false });
+  }
   function closeAttachment(){
     var v = $("attViewer");
     if (!v || v.hidden) return;
+    resetZoom();
     v.hidden = true;
     $("avImg").removeAttribute("src");
     document.documentElement.classList.remove("av-open");
@@ -1244,6 +1368,7 @@
   $("tabMeet").onclick = function(){ toast("Google Meet"); };
   $("search").addEventListener("input", function(e){ query=e.target.value.trim(); renderList(); });
   wireViewer();
+  wireZoom();
 
   // The app bar scrolls away with #app. Keep the legacy pull-to-refresh node
   // inert so overscroll can never introduce a blank band above the search bar.
@@ -1253,7 +1378,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v21";
+  var BUILD = "gmail-m3-v22";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
