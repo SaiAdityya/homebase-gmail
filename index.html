@@ -41,6 +41,8 @@
     --scrim: rgba(0,0,0,.32);
     --search-bg: #eceff4;
     --tab-active-bg: #d3e3fd;
+    --chat-card: #ffffff;
+    --chat-card-2: #f0f4f9;
     --shadow: 0 1px 2px rgba(60,64,67,.10), 0 1px 3px 1px rgba(60,64,67,.06);
     --shadow-lg: 0 4px 12px rgba(60,64,67,.18), 0 1px 3px rgba(60,64,67,.12);
   }
@@ -64,6 +66,8 @@
       --error: #f2b8b5;
       --search-bg: #37393b;
       --tab-active-bg: #004a77;
+      --chat-card: #131314;
+      --chat-card-2: #1e1f20;
       --shadow: none;
       --shadow-lg: 0 4px 16px rgba(0,0,0,.5);
     }
@@ -73,7 +77,7 @@
   html, body { height:100%; width:100%; overflow:hidden; overscroll-behavior-y:none; }
   body {
     position: fixed; inset: 0;
-    font-family: "Google Sans Flex", "Roboto", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    font-family: "Google Sans Flex", "Roboto", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif;
     background: var(--surface);
     color: var(--on-surface);
     overflow: hidden;
@@ -268,39 +272,105 @@
   .fab svg { width: 20px; height: 20px; flex-shrink: 0; }
   .fab:active { transform: scale(.97); }
 
-  /* ===== Detail view ===== */
+  /* ===== Detail view (Gmail conversation) ===== */
   .view { position:fixed; inset:0; background: var(--surface); z-index:50; display:flex; flex-direction:column;
     transform: translateX(100%); transition: transform .28s cubic-bezier(.32,.72,0,1); }
   .view.open { transform: translateX(0); }
   .dnav { display:flex; align-items:center; justify-content:space-between;
-    padding: calc(env(safe-area-inset-top) + 6px) 6px 6px; }
+    padding: calc(env(safe-area-inset-top) + 8px) 12px 8px; gap: 6px; }
   .dnav .left, .dnav .right { display:flex; align-items:center; }
+  #backBtn { background: var(--surface-container-high); color: var(--on-surface); }
+  #backBtn:active { background: rgba(127,127,127,.3); }
   .iconbtn { width: 46px; height: 46px; border-radius: 50%; display:grid; place-items:center;
     color: var(--on-surface-variant); flex-shrink:0; }
   .iconbtn:active { background: var(--surface-container-high); }
-  #detailBody { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding: 6px 18px 30px;
+  /* Gmail wraps the top-right actions in a soft pill */
+  .dnav-pill { display:flex; align-items:center; gap: 2px; padding: 0 6px; height: 46px;
+    border-radius: 23px; background: var(--surface-container-high); }
+  .dnav-pill .iconbtn { width: 42px; height: 42px; color: var(--on-surface); }
+  .dnav-pill .iconbtn:active { background: rgba(127,127,127,.22); }
+  #detailBody { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding: 0 16px 26px;
     user-select:text; -webkit-user-select:text; }
-  .dsubject { font-size: 21px; font-weight: 500; line-height: 1.35; margin: 6px 0 18px; color: var(--on-surface); }
-  .dtag { display:inline-block; font-size: 11px; font-weight: 500; color: var(--on-surface-variant);
-    background: var(--surface-container-high); border-radius: 6px; padding: 3px 8px; margin-left: 8px; vertical-align: middle; }
-  .dsender { display:flex; align-items:center; gap: 12px; margin-bottom: 20px; }
-  .dsender .meta { flex:1; min-width:0; }
-  .dsender .nm { font-weight: 600; font-size: 15.5px; }
-  .dsender .to { font-size: 13px; color: var(--on-surface-variant); margin-top: 1px; }
-  .dsender .dt { font-size: 12.5px; color: var(--on-surface-variant); }
-  #detailBody .content { font-size: 15.5px; line-height: 1.65; color: var(--on-surface); white-space: pre-wrap;
-    font-family: "Roboto", -apple-system, sans-serif; }
-  .dattach { display:flex; align-items:center; gap: 12px; margin-top: 22px; padding: 14px;
+
+  .dhead-row { display:flex; align-items:flex-start; gap: 8px; padding: 6px 4px 14px; }
+  .dsubject { flex:1; min-width:0; font-size: 20.5px; font-weight: 500; line-height: 1.36;
+    margin: 0; color: var(--on-surface); overflow-wrap: anywhere; }
+  .dstar { width: 40px; height: 40px; flex-shrink:0; display:grid; place-items:center;
+    color: var(--on-surface-variant); margin-top: 2px; }
+  .dstar svg { width: 22px; height: 22px; }
+  .dtag { display:inline-block; font-size: 11.5px; font-weight: 600; color: #cfe0ff;
+    background: #1c419a; border-radius: 5px; padding: 3px 8px; margin-left: 6px;
+    vertical-align: 3px; letter-spacing: .2px; }
+
+  /* "Summarise this email" card */
+  .summarise { width: 100%; display:flex; align-items:center; gap: 14px; text-align:left;
+    padding: 16px 18px; border-radius: 16px; margin-bottom: 14px; font-size: 14.5px; font-weight: 500;
+    background: var(--chat-card); color: var(--on-surface); }
+  .summarise:active { filter: brightness(1.12); }
+  .summarise svg { flex-shrink: 0; color: var(--on-surface-variant); }
+
+  /* Message cards */
+  .msg { background: var(--chat-card); border-radius: 14px; padding: 12px 14px;
+    margin-bottom: 10px; }
+  .mhead { display:flex; align-items:center; gap: 10px; }
+  .mhead .disc { width: 40px; height: 40px; font-size: 15px; }
+  .mhead .meta { flex: 1; min-width: 0; }
+  .mhead .nm { display:flex; align-items:baseline; gap: 8px; font-size: 15px;
+    font-weight: 500; color: var(--on-surface); min-width: 0; }
+  .mhead .nm .sender { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mhead .nm .time { font-size: 12.5px; font-weight: 400; color: var(--on-surface-variant);
+    flex-shrink: 0; }
+  .mhead .sub { display:flex; align-items:center; gap: 4px; font-size: 13px;
+    color: var(--on-surface-variant); margin-top: 3px; min-width: 0; }
+  .mhead .sub .who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mact { display:flex; align-items:center; gap: 0; flex-shrink: 0; margin-left: 2px; }
+  .subrow { display:flex; align-items:center; gap: 2px; padding-left: 50px; margin-top: 1px; }
+  .subrow .who { flex: 1; min-width: 0; font-size: 13px; color: var(--on-surface-variant);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .subrow .toggle-btn { width: 30px; height: 30px; display:grid; place-items:center;
+    color: var(--on-surface-variant); flex-shrink: 0; }
+  .mact button { width: 30px; height: 32px; border-radius: 50%; display:grid; place-items:center;
+    color: var(--on-surface); flex-shrink: 0; }
+  .mact button:active { background: rgba(127,127,127,.2); }
+  .mact .toggle { transition: transform .2s; color: var(--on-surface-variant); }
+  .mact .toggle.open { transform: rotate(180deg); }
+
+  /* Expanded From / To / cc / Date block */
+  .mdetails { margin: 12px 0 4px; padding: 16px 14px 14px; border-radius: 14px;
+    background: var(--chat-card-2); font-size: 13.5px; }
+  .drow { display:flex; gap: 10px; margin-bottom: 18px; }
+  .drow:last-child { margin-bottom: 0; }
+  .drow .lbl { width: 42px; flex-shrink: 0; font-weight: 600; color: var(--on-surface-variant); font-size: 13px; }
+  .drow .val { flex: 1; min-width: 0; color: var(--on-surface); line-height: 1.5; }
+  .drow .val .n { font-weight: 600; color: var(--on-surface); }
+  .drow .val .e { color: var(--on-surface-variant); overflow-wrap: anywhere; }
+  .drow .val .rcpt + .rcpt { margin-top: 10px; }
+  .drow .val .e { margin-top: 2px; }
+  .enc { display:flex; gap: 12px; margin-top: 18px; }
+  .enc .lock { width: 44px; flex-shrink:0; display:flex; justify-content:flex-start; }
+  .enc .txt { font-size: 13.5px; color: var(--on-surface); line-height: 1.5; }
+  .enc .txt a { display:inline-block; margin-top: 6px; color: #a8c7fa; text-decoration:none; }
+
+  #detailBody .content { font-size: 15px; line-height: 1.62; color: var(--on-surface);
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
+      "Apple Color Emoji", "Noto Color Emoji", "Segoe UI Emoji", sans-serif; }
+  .msg .content { padding: 14px 2px 6px; }
+  .dattach { display:flex; align-items:center; gap: 12px; margin-top: 16px; padding: 14px;
     background: var(--surface-container); border-radius: 14px; font-size: 14px; font-weight:500; }
   .dattach .fi { width: 40px; height: 40px; border-radius: 10px; background: var(--error); color:#fff;
     display:grid; place-items:center; font-size: 11px; font-weight: 700; }
+  .dmock { display:block; width: 100%; margin: 8px 0 6px; border-radius: 10px; }
 
-  /* Reply action buttons (M3 dark-blue pills) */
-  .actions { display:flex; gap: 10px; padding: 12px 16px calc(env(safe-area-inset-bottom) + 14px); }
-  .actions button { flex:1; height: 46px; border-radius: 23px; font-size: 14.5px; font-weight: 600;
-    background: var(--primary-container); color: var(--on-primary-container);
-    display:flex; align-items:center; justify-content:center; gap: 8px; }
+  /* Gmail action bar: circular reply + two wide pills */
+  .actions { display:flex; align-items:center; gap: 8px;
+    padding: 10px 12px calc(env(safe-area-inset-bottom) + 12px); background: var(--surface); }
+  .actions button { display:flex; align-items:center; justify-content:center; gap: 10px;
+    background: #88c4f3; color: #113252; font-weight: 600; }
   .actions button:active { filter: brightness(.95); }
+  .actions .round { width: 46px; height: 46px; border-radius: 23px; flex-shrink: 0; }
+  .actions .wide { flex: 1; min-width: 0; height: 46px; border-radius: 23px; font-size: 14.5px; }
+  .actions .wide span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* ===== Compose sheet ===== */
   .sheet { position:fixed; inset:0; background: var(--surface); z-index:60; display:flex; flex-direction:column;
@@ -533,7 +603,7 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m14 6-6 6 6 6"></path></svg>
       </button>
     </div>
-    <div class="right">
+    <div class="right dnav-pill">
       <button class="iconbtn" id="archBtn" aria-label="Archive"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="4" rx="1"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"></path></svg></button>
       <button class="iconbtn" id="delBtn" aria-label="Delete"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7"></path></svg></button>
       <button class="iconbtn" id="unreadBtn" aria-label="Mark unread"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg></button>
@@ -542,8 +612,10 @@
   </div>
   <div id="detailBody"></div>
   <div class="actions">
-    <button id="replyBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17 3 12l6-5v3c7 0 10 3 12 7-2-3-5-4-12-4v3Z"></path></svg>Reply</button>
-    <button id="fwdBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 17 6-5-6-5v3c-7 0-10 3-12 7 2-3 5-4 12-4v3Z"></path></svg>Forward</button>
+    <button class="round" id="replyOnlyBtn" aria-label="Reply"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17 3 12l6-5v3c7 0 10 3 12 7-2-3-5-4-12-4v3Z"></path></svg></button>
+    <button class="wide" id="replyBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 17 2 12l6-5v3c7 0 10 3 12 7-2-3-5-4-12-4v3Z"></path><path d="M13 17l6-5-6-5"></path></svg><span>Reply all</span></button>
+    <button class="wide" id="fwdBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 17 6-5-6-5v3c-7 0-10 3-12 7 2-3 5-4 12-4v3Z"></path></svg><span>Forward</span></button>
+    <button class="round" id="reactBtn" aria-label="Add reaction"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"></path><path d="M9 9.5h.01M15 9.5h.01"></path></svg></button>
   </div>
 </div>
 
@@ -644,15 +716,20 @@
 
   function load(){
     try {
-      var d = JSON.parse(localStorage.getItem("gmail_m3_v3"));
+      var d = JSON.parse(localStorage.getItem("gmail_m3_v4"));
       if (d && d.mails) {
         d.mails = d.mails.map(function(m){
           var seed = SEED[m.id];
           if (!seed) return m;
-          return Object.assign({}, m, {
-            avatar: m.avatar || seed.avatar,
-            attach: m.attach !== undefined ? m.attach : seed.attach,
-            tag: m.tag !== undefined ? m.tag : seed.tag
+          return Object.assign({}, m, seed, {
+            id: m.id,
+            unread: m.unread,
+            starred: m.starred,
+            archived: m.archived,
+            sent: m.sent,
+            trash: m.trash,
+            snoozed: m.snoozed,
+            important: m.important !== undefined ? m.important : seed.important
           });
         });
         return d;
@@ -662,7 +739,7 @@
     var mails = SEED.map(function(m,i){ return Object.assign({id:i, unread: i<4, archived:false, sent:false, starred: false, trash:false}, m); });
     return { mails: mails, cat: "Primary", nextId: mails.length, folder: "Inbox" };
   }
-  function save(){ try { localStorage.setItem("gmail_m3_v3", JSON.stringify(state)); } catch(e){} }
+  function save(){ try { localStorage.setItem("gmail_m3_v4", JSON.stringify(state)); } catch(e){} }
   var state = load();
   var curCat = state.cat || "Primary";
   var curFolder = state.folder || "Inbox";
@@ -840,16 +917,139 @@
     $("accountExpand").setAttribute("aria-label", open ? "Hide account list" : "Show account list");
   }
 
+  var expandedMsgs = {};
+
+  function mailAttachIcon(){
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.6-8.9 8.9a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7l-9.6 9.6a2 2 0 0 1-2.8-2.8l8.9-8.9"></path></svg>';
+  }
+  function replyIcon(){
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17 3 12l6-5v3c7 0 10 3 12 7-2-3-5-4-12-4v3Z"></path></svg>';
+  }
+  function chevronIcon(cls){
+    return '<svg class="toggle'+(cls?' open':'')+'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+  }
+  function smileIcon(){
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"></path><path d="M9 9.5h.01M15 9.5h.01"></path></svg>';
+  }
+
+  // Messages in the conversation. Older mails keep a single message so the
+  // existing seed data still renders as a one-card conversation.
+  function threadOf(m){
+    if (m.thread && m.thread.length) return m.thread;
+    return [{
+      from: m.from,
+      email: m.email,
+      to: m.to || [ALL_STUDENTS],
+      cc: m.cc,
+      date: m.date,
+      time: m.time,
+      avatar: m.avatar,
+      toLine: m.toLine,
+      body: m.body,
+      html: m.html
+    }];
+  }
+
+  function recipientBlock(rcpts){
+    if (!rcpts || !rcpts.length) return "";
+    return rcpts.map(function(r){
+      var name = r.name && r.name !== r.email ? '<div class="n">'+esc(r.name)+'</div>' : "";
+      return '<div class="rcpt">'+name+'<div class="e">'+esc(r.email || r.name)+'</div></div>';
+    }).join("");
+  }
+
+  function detailsBlock(msg){
+    var to = recipientBlock(msg.to);
+    var cc = recipientBlock(msg.cc);
+    var rows = "";
+    rows += '<div class="drow"><div class="lbl">From</div><div class="val">'+
+      '<div class="n">'+esc(msg.from)+'</div><div class="e">'+esc(msg.email||"")+'</div></div></div>';
+    if (to) rows += '<div class="drow"><div class="lbl">To</div><div class="val">'+to+'</div></div>';
+    if (cc) rows += '<div class="drow"><div class="lbl">cc</div><div class="val">'+cc+'</div></div>';
+    if (msg.date) rows += '<div class="drow"><div class="lbl">Date</div><div class="val"><span class="e">'+esc(msg.date)+'</span></div></div>';
+    rows += '<div class="enc"><div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5.5A1.5 1.5 0 0 0 4 10.5v9A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 18.5 9H17Zm-8 0V7a3 3 0 0 1 6 0v2H9Z"></path></svg></div>'+
+      '<div class="txt">Standard encryption (TLS)<a href="https://support.google.com/mail/answer/6337426" target="_blank" rel="noopener">Learn more</a></div></div>';
+    return '<div class="mdetails">'+rows+'</div>';
+  }
+
+  function renderMessage(m, msg, idx, total){
+    var open = !!expandedMsgs[idx];
+    var who = msg.toLine || (msg.to && msg.to[0] && ("to " + msg.to[0].name)) || "to me";
+    var html = '';
+    html += '<div class="msg'+(open?' expanded':'')+'" data-msg="'+idx+'">';
+    html += '<div class="mhead">';
+    html += '<div class="disc" style="background:'+colorFor(msg.from)+'">'+(msg.avatar?'<img src="'+esc(msg.avatar)+'" alt="">':initials(msg.from))+'</div>';
+    html += '<div class="meta"><div class="nm"><span class="sender">'+esc(msg.from)+'</span>'+
+            '<span class="time">'+esc(msg.time||msg.date||"")+'</span></div></div>';
+    html += '<div class="mact">'+
+      '<button class="react" aria-label="React"><span class="emoji-smile">'+smileIcon()+'</span></button>'+
+      '<button class="reply-one" aria-label="Reply">'+replyIcon()+'</button>'+
+      '<button class="more" aria-label="More">'+
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>'+
+      '</button>'+
+    '</div></div>';
+    html += '<div class="subrow"><button class="who sub-toggle" aria-label="'+(open?'Hide details':'Show details')+'">'+esc(who)+'</button>'+
+      '<button class="toggle-btn" aria-label="'+(open?'Hide details':'Show details')+'" aria-expanded="'+(open?'true':'false')+'">'+chevronIcon(open)+'</button></div>';
+    if (open) html += detailsBlock(msg);
+    if (msg.html && m.html){
+      html += '<img class="dmock" src="icons/vtop-otp.png" alt="VTOP one-time password email">';
+    }
+    html += '<div class="content">'+esc(msg.body||"")+'</div>';
+    if (m.attach && idx === total-1){
+      html += '<div class="dattach"><div class="fi">PDF</div><div>'+esc(m.attach)+
+        '<div style="font-size:12px;color:var(--on-surface-variant);font-weight:400;margin-top:2px">Tap to preview</div></div></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderDetail(){
+    var m = state.mails.find(function(x){ return x.id===openId; });
+    if (!m) return;
+    var msgs = threadOf(m);
+    var last = msgs[msgs.length-1];
+    var body = '';
+    body += '<div class="dhead-row"><div class="dsubject">'+esc(m.subj)+
+      '<span class="dtag">'+(curFolder==="Sent"?"Sent":"Inbox")+'</span></div>'+
+      '<button class="dstar'+(m.starred?" on":"")+'" id="detailStar" aria-label="Star conversation">'+(m.starred?STAR:STAR_OFF)+'</button></div>';
+    body += '<button class="summarise" id="summariseBtn">'+
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M4 12h7M4 17h5"></path><path d="m16 14 1.2 2.6L20 18l-2.8 1.4L16 22l-1.2-2.6L12 18l2.8-1.4Z" fill="currentColor" stroke="none"></path></svg>'+
+      '<span>Summarise this email</span></button>';
+    for (var i=0;i<msgs.length;i++){
+      body += renderMessage(m, msgs[i], i, msgs.length);
+    }
+    $("detailBody").innerHTML = body;
+    wireDetail(m, msgs, last);
+  }
+
+  function wireDetail(m, msgs, last){
+    $("detailStar").onclick = function(){
+      m.starred = !m.starred; save(); renderDetail(); renderList(); renderBadge();
+    };
+    $("summariseBtn").onclick = function(){ toast("Summary is not available in this demo"); };
+    Array.prototype.forEach.call($("detailBody").querySelectorAll(".msg"), function(card){
+      var idx = +card.dataset.msg;
+      var flip = function(){
+        expandedMsgs[idx] = !expandedMsgs[idx];
+        renderDetail();
+        var again = $("detailBody").querySelector('.msg[data-msg="'+idx+'"] .toggle-btn');
+        if (again) again.focus({preventScroll:true});
+      };
+      var toggle = card.querySelector(".toggle-btn");
+      if (toggle) toggle.onclick = flip;
+      var subToggle = card.querySelector(".sub-toggle");
+      if (subToggle) subToggle.onclick = flip;
+      var rep = card.querySelector(".reply-one");
+      if (rep) rep.onclick = function(){ startReply(m, last); };
+      var smile = card.querySelector(".react");
+      if (smile) smile.onclick = function(){ toast("Reactions are not available in this demo"); };
+    });
+  }
+
   function openMail(id){
     var m = state.mails.find(function(x){return x.id===id;}); if(!m) return;
-    openId = id; m.unread = false; save(); renderAll();
-    $("detailBody").innerHTML =
-      '<div class="dsubject">'+esc(m.subj)+'<span class="dtag">'+esc(curFolder==="Sent"?"Sent":m.cat)+'</span></div>'+
-      '<div class="dsender"><div class="disc" style="background:'+colorFor(m.from)+';width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:500;font-size:17px">'+(m.avatar?'<img src="'+esc(m.avatar)+'" alt="">':initials(m.from))+'</div>'+
-      '<div class="meta"><div class="nm">'+esc(m.from)+'</div><div class="to">to me</div></div>'+
-      '<div class="dt">'+esc(m.time)+'</div></div>'+
-      '<div class="content">'+esc(m.body)+'</div>'+
-      (m.attach?'<div class="dattach"><div class="fi">PDF</div><div>'+esc(m.attach)+'<div style="font-size:12px;color:var(--on-surface-variant);font-weight:400;margin-top:2px">Tap to preview</div></div></div>':"");
+    openId = id; m.unread = false; save(); expandedMsgs = {}; renderAll();
+    renderDetail();
     $("detail").classList.add("open");
     $("detailBody").scrollTop = 0;
   }
@@ -899,8 +1099,20 @@
   $("cancelBtn").onclick = closeCompose;
   $("sendBtn").onclick = send;
   ["cTo","cSub"].forEach(function(id){ $(id).addEventListener("input", checkSend); });
-  $("replyBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) openCompose({to:m.from.replace(/^To: /,""), subj:"Re: "+m.subj.replace(/^Re: /,""), body:"\n\nOn "+m.time+", "+m.from+" wrote:\n> "+m.body.split("\n").join("\n> ")}); };
-  $("fwdBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) openCompose({to:"", subj:"Fwd: "+m.subj.replace(/^Fwd: /,""), body:"\n\n---------- Forwarded message ----------\nFrom: "+m.from+"\nSubject: "+m.subj+"\n\n"+m.body}); };
+  function startReply(m, lastMsg, all){
+    var msg = lastMsg || threadOf(m).slice(-1)[0];
+    var to = msg.email || (msg.from||"").replace(/^To: /,"");
+    openCompose({
+      to: to,
+      subj: "Re: "+m.subj.replace(/^Re: /,""),
+      body: "\n\nOn "+(msg.date||msg.time||"")+", "+msg.from+" wrote:\n> "+
+        String(msg.body||m.body||"").split("\n").join("\n> ")
+    });
+  }
+  $("replyBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) startReply(m, null, true); };
+  $("replyOnlyBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) startReply(m, null, false); };
+  $("reactBtn").onclick = function(){ toast("Reactions are not available in this demo"); };
+  $("fwdBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) openCompose({to:"", subj:"Fwd: "+m.subj.replace(/^Fwd: /,""), body:"\n\n---------- Forwarded message ----------\nFrom: "+m.from+"\nSubject: "+m.subj+"\n\n"+(threadOf(m).slice(-1)[0].body||m.body)}); };
   $("tabMail").onclick = function(){ closeDetail(); $("app").scrollTo({top:0, behavior:"smooth"}); };
   $("tabChat").onclick = function(){ toast("Google Chat"); };
   $("tabMeet").onclick = function(){ toast("Google Meet"); };
