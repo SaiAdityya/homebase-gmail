@@ -364,6 +364,7 @@
     background: var(--surface-container); border-radius: 14px; font-size: 14px; font-weight:500; }
   .dattach .fi { width: 40px; height: 40px; border-radius: 10px; background: var(--error); color:#fff;
     display:grid; place-items:center; font-size: 11px; font-weight: 700; }
+  body.av-open, html.av-open { overflow: hidden !important; }
   .dmock { display:block; width: 100%; margin: 8px 0 6px; border-radius: 10px; }
   /* Gmail attachment preview: single picture tile + tap to enlarge */
   .dattach-wrap { margin-top: 18px; }
@@ -374,7 +375,30 @@
   .att-tile img { display:block; width: 100%; height: 118px; object-fit: cover; object-position: top left; background:#fff; }
   .att-tile .nm { display:block; padding: 10px 12px; font-size: 13.5px; font-weight: 500;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .att-full { display:block; width: 100%; margin-top: 12px; border-radius: 12px; background:#fff; }
+  /* full-screen image viewer (matches Gmail's attachment viewer) */
+  .att-viewer[hidden] { display: none !important; }
+  .att-viewer { position: fixed; inset: 0; z-index: 60; background: #000; display: flex;
+    flex-direction: column; animation: attIn .16s ease-out; }
+  @keyframes attIn { from { opacity: .4 } to { opacity: 1 } }
+  .att-viewer .av-bar { flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+    padding: calc(env(safe-area-inset-top) + 6px) 14px 6px; min-height: 60px; }
+  .att-viewer .av-x { width: 44px; height: 44px; flex: 0 0 auto; border-radius: 22px; display: grid;
+    place-items: center; color: #e3e3e3; background: none; border: 0; }
+  .att-viewer .av-title { flex: 1 1 auto; text-align: center; font-size: 17px; font-weight: 500;
+    color: #e3e3e3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  .att-viewer .av-spacer { width: 44px; flex: 0 0 auto; }
+  .att-viewer .av-stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+    overflow: auto; padding: 4px 0; }
+  .att-viewer .av-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto;
+    object-fit: contain; display: block; margin: auto; }
+  .att-viewer .av-actions { flex: 0 0 auto; display: flex; justify-content: space-around;
+    align-items: flex-start; gap: 4px; padding: 14px 10px calc(env(safe-area-inset-bottom) + 20px);
+    background: #000; }
+  .att-viewer .av-actions button { background: none; border: 0; color: #e3e3e3; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 15px; font-weight: 500;
+    min-width: 84px; padding: 4px 6px; font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  .att-viewer .av-actions button:active { opacity: .7; }
   .dattach.legacy { display:none; }
 
   /* Gmail action bar: circular reply + two wide pills */
@@ -718,6 +742,30 @@
   Tap the Share button <svg style="display:inline;vertical-align:-3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m0 0L7 9m5-5 5 5"></path><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"></path></svg>
   then <b>“Add to Home Screen”</b>. It opens full-screen like the real app.
 </div>
+<div class="att-viewer" id="attViewer" hidden>
+  <div class="av-bar">
+    <button class="av-x" id="avClose" aria-label="Close">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+    <div class="av-title" id="avTitle">Image</div>
+    <div class="av-spacer"></div>
+  </div>
+  <div class="av-stage"><img id="avImg" alt=""></div>
+  <div class="av-actions">
+    <button id="avDownload">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 11 5 5 5-5"></path><path d="M5 20h14"></path></svg>
+      <span>Download</span>
+    </button>
+    <button id="avDrive">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M14 3v5h5"></path><path d="M12 11v6"></path><path d="m9.5 14.5 2.5 2.5 2.5-2.5"></path></svg>
+      <span>Drive</span>
+    </button>
+    <button id="avShare">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="m7.5 7.5 4.5-4.5 4.5 4.5"></path><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"></path></svg>
+      <span>Share</span>
+    </button>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script src="data.js"></script>
@@ -1026,6 +1074,45 @@
     return html;
   }
 
+  /* ---------- attachment image viewer ---------- */
+  var AV = { el:null, prevScroll:0 };
+  function openAttachment(src, name){
+    var v = $("attViewer");
+    $("avImg").src = src;
+    $("avImg").alt = name || "Attachment";
+    $("avTitle").textContent = name || "Attachment";
+    AV.prevScroll = document.querySelector(".app") ? document.querySelector(".app").scrollTop : 0;
+    v.hidden = false;
+    document.documentElement.classList.add("av-open");
+    document.body.classList.add("av-open");
+    $("avClose").focus();
+  }
+  function closeAttachment(){
+    var v = $("attViewer");
+    if (!v || v.hidden) return;
+    v.hidden = true;
+    $("avImg").removeAttribute("src");
+    document.documentElement.classList.remove("av-open");
+    document.body.classList.remove("av-open");
+  }
+  function wireViewer(){
+    $("avClose").onclick = closeAttachment;
+    $("avDownload").onclick = function(){ downloadAttachment($("avImg").src, $("avTitle").textContent); };
+    $("avDrive").onclick = function(){ toast("Saving to Drive…"); };
+    $("avShare").onclick = function(){
+      var name = $("avTitle").textContent;
+      if (navigator.share){ navigator.share({ title: name, text: name }).catch(function(){}); }
+      else { toast("Sharing " + name); }
+    };
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeAttachment(); });
+  }
+  function downloadAttachment(src, name){
+    var a = document.createElement("a");
+    a.href = src; a.download = name || "attachment";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Downloading " + (name || "image"));
+  }
+
   function renderDetail(){
     var m = state.mails.find(function(x){ return x.id===openId; });
     if (!m) return;
@@ -1051,11 +1138,7 @@
       tiles[ti].onclick = function(){
         var parts = this.getAttribute("data-att").split("-");
         var msg = msgs[+parts[0]], a = msg.attachments[+parts[1]];
-        var old = document.getElementById("attView");
-        if (old){ old.remove(); return; }
-        var img = document.createElement("img");
-        img.id = "attView"; img.className = "att-full"; img.src = a.src; img.alt = a.name;
-        this.parentNode.parentNode.appendChild(img);
+        openAttachment(a.src, a.name);
       };
     }
     $("detailStar").onclick = function(){
@@ -1152,6 +1235,7 @@
   $("tabChat").onclick = function(){ toast("Google Chat"); };
   $("tabMeet").onclick = function(){ toast("Google Meet"); };
   $("search").addEventListener("input", function(e){ query=e.target.value.trim(); renderList(); });
+  wireViewer();
 
   // The app bar scrolls away with #app. Keep the legacy pull-to-refresh node
   // inert so overscroll can never introduce a blank band above the search bar.
@@ -1161,7 +1245,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v19";
+  var BUILD = "gmail-m3-v20";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
