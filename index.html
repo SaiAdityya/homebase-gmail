@@ -365,6 +365,17 @@
   .dattach .fi { width: 40px; height: 40px; border-radius: 10px; background: var(--error); color:#fff;
     display:grid; place-items:center; font-size: 11px; font-weight: 700; }
   .dmock { display:block; width: 100%; margin: 8px 0 6px; border-radius: 10px; }
+  /* Gmail attachment preview: single picture tile + tap to enlarge */
+  .dattach-wrap { margin-top: 18px; }
+  .dattach-title { font-size: 15px; font-weight: 500; color: var(--on-surface-variant); margin-bottom: 10px; }
+  .att-strip { display:flex; gap: 10px; flex-wrap: wrap; }
+  .att-tile { width: 168px; max-width: 46%; border-radius: 12px; overflow: hidden; background: #5f6368;
+    border: 0; padding: 0; text-align: left; color:#fff; display:block; }
+  .att-tile img { display:block; width: 100%; height: 118px; object-fit: cover; object-position: top left; background:#fff; }
+  .att-tile .nm { display:block; padding: 10px 12px; font-size: 13.5px; font-weight: 500;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .att-full { display:block; width: 100%; margin-top: 12px; border-radius: 12px; background:#fff; }
+  .dattach.legacy { display:none; }
 
   /* Gmail action bar: circular reply + two wide pills */
   .actions { display:flex; align-items:center; gap: 8px;
@@ -999,7 +1010,15 @@
       html += '<img class="dmock" src="icons/vtop-otp.png" alt="VTOP one-time password email">';
     }
     html += '<div class="content">'+esc(msg.body||"")+'</div>';
-    if (m.attach && idx === total-1){
+    if (msg.attachments && msg.attachments.length){
+      html += '<div class="dattach-wrap"><div class="dattach-title">Attachments</div><div class="att-strip">'+
+        msg.attachments.map(function(a,ai){
+          return '<button class="att-tile" data-att="'+idx+'-'+ai+'" aria-label="Preview '+esc(a.name)+'">'+
+            '<img src="'+esc(a.src)+'" alt="">'+
+            '<span class="nm">'+esc(a.name)+'</span></button>';
+        }).join("")+'</div></div>';
+    }
+    if (m.attach && idx === total-1 && !(msg.attachments && msg.attachments.length)){
       html += '<div class="dattach"><div class="fi">PDF</div><div>'+esc(m.attach)+
         '<div style="font-size:12px;color:var(--on-surface-variant);font-weight:400;margin-top:2px">Tap to preview</div></div></div>';
     }
@@ -1027,6 +1046,18 @@
   }
 
   function wireDetail(m, msgs, last){
+    var tiles = document.querySelectorAll("#detailBody .att-tile");
+    for (var ti=0; ti<tiles.length; ti++){
+      tiles[ti].onclick = function(){
+        var parts = this.getAttribute("data-att").split("-");
+        var msg = msgs[+parts[0]], a = msg.attachments[+parts[1]];
+        var old = document.getElementById("attView");
+        if (old){ old.remove(); return; }
+        var img = document.createElement("img");
+        img.id = "attView"; img.className = "att-full"; img.src = a.src; img.alt = a.name;
+        this.parentNode.parentNode.appendChild(img);
+      };
+    }
     $("detailStar").onclick = function(){
       m.starred = !m.starred; save(); renderDetail(); renderList(); renderBadge();
     };
@@ -1130,7 +1161,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v17";
+  var BUILD = "gmail-m3-v18";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale

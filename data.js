@@ -250,6 +250,64 @@ Deputy Director, International Relations
 VIT-AP University`
   },
 
+  /* 5 — Mentee leave permission (thread with attachments) */
+  {
+    from: "me",
+    subj: "Reg: Mentee Leave Permission",
+    prev: "Dear Mam, I am writing to kindly request your permission to leave the college premises immediately after the completion of my classes…",
+    time: "2:36 PM",
+    cat: "Primary",
+    avatar: "icons/me-avatar.png",
+    attach: "Timetable 1.jpeg",
+    unread: false,
+    important: false,
+    starred: false,
+    threaded: true,
+    body: `Dear Mam,
+
+I am writing to kindly request your permission to leave the college premises immediately after the completion of my classes. I travel a long distance from college to my home, and the bus routes available are not very optimal. It becomes difficult for me to reach home on time if I stay back beyond my class hours.
+
+I have also attached the time table for my semester for your info
+For the Following Winter Semester 26-27`,
+    thread: [
+      {
+        from: "me",
+        email: ME.email,
+        to: [{ name: "B S Chandana", email: "saichandana.bolen@vitap.ac.in" }],
+        date: "2 Dec 2026 at 2:36 PM",
+        time: "2:36 PM",
+        avatar: "icons/me-avatar.png",
+        toLine: "to B S Chandana",
+        attachments: [
+          { name: "Timetable 1.jpeg", src: "icons/timetable.jpeg" }
+        ],
+        body: `Dear Mam,
+
+I am writing to kindly request your permission to leave the college premises immediately after the completion of my classes. I travel a long distance from college to my home, and the bus routes available are not very optimal. It becomes difficult for me to reach home on time if I stay back beyond my class hours.
+
+I have also attached the time table for my semester for your info
+For the Following Winter Semester 26-27`
+      },
+      {
+        from: "B S Chandana",
+        email: "saichandana.bolen@vitap.ac.in",
+        to: [{ name: "SAI ADITYA REDDY SIRIGIRI 24BCE7123", email: ME.email }],
+        date: "2 Dec 2026 at 2:41 PM",
+        time: "2:41 PM",
+        avatar: "icons/senders/chandana.png",
+        toLine: "to me",
+        body: `Your Request is Approved
+
+Dr. B. SAI CHANDANA,
+Associate Professor Grade 2,
+School of Computer Science and Engineering(SCOPE),
+Vellore Institute of Technology, A.P. (VIT-AP) Amaravati.
+e-mail : bschandana@gmail.com,
+saichandana.bolen@vitap.ac.in`
+      }
+    ]
+  },
+
   /* 6 — AWS certification */
   {
     from: "AWS Training & Certification - Delivered.",
