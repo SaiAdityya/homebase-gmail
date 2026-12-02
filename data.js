@@ -252,12 +252,12 @@ VIT-AP University`
 
   /* 5 — Mentee leave permission (thread with attachments) */
   {
-    from: "me",
+    from: "B S Chandana",
     subj: "Reg: Mentee Leave Permission",
     prev: "Dear Mam, I am writing to kindly request your permission to leave the college premises immediately after the completion of my classes…",
     time: "2:36 PM",
     cat: "Primary",
-    avatar: "icons/me-avatar.png",
+    avatar: "icons/senders/chandana.png",
     attach: "Timetable 1.jpeg",
     unread: false,
     important: false,
