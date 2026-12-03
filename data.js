@@ -7,12 +7,160 @@ const ME = { name: "SAI ADITYA REDDY SIRIGIRI", email: "aditya.24bce7123@vitapst
 const ALL_STUDENTS = { name: "All Students VITAP", email: "allstudents@vitap.ac.in" };
 
 const SEED = [
+  /* ---- today ---- */
+  {
+    from: "PAT VIT-AP",
+    subj: "Freshworks Campus Drive 2027 - Pre-Placement Talk today",
+    prev: "Dear Students, Freshworks will conduct its pre-placement talk today at 4:00 PM in the Kalam Auditorium. Eligible branches: CSE, IT, ECE.",
+    time: "9:05 AM",
+    day: 0,
+    h: "9:05 AM",
+    cat: "Primary",
+    avatar: "icons/senders/pat_placement.png",
+    unread: true,
+    important: true,
+    threaded: false,
+    thread: [
+      {
+        from: "PAT VIT-AP",
+        fromName: "PAT VIT-AP",
+        email: "placement@vitap.ac.in",
+        to: [{ name: "All Students VITAP", email: "allstudents@vitap.ac.in" }],
+        date: "",
+        day: 0,
+        h: "9:05 AM",
+        time: "9:05 AM",
+        avatar: "icons/senders/pat_placement.png",
+        toLine: "to All",
+        body: `Dear Students,
+
+Freshworks will conduct its Pre-Placement Talk (PPT) for the 2027 graduating batch today.
+
+Company: Freshworks Inc.
+Role: Software Engineer Trainee / Product Analyst
+Package: Rs 8.5 LPA (SE) and Rs 11 LPA (Product Analyst)
+Eligible branches: CSE, IT, ECE and allied CSE programmes
+Eligibility: 60% and above aggregate, no active arrears as on date
+
+Schedule
+• Pre-placement talk: today, 4:00 PM to 5:15 PM
+• Venue: Dr. A. P. J. Abdul Kalam Auditorium
+• Online test: tomorrow, 10:00 AM onwards (shortlisted candidates will get the link by email)
+
+Important
+• Attendance in the pre-placement talk is mandatory to be considered for the online test.
+• Carry your updated resume (two hard copies) and your university ID card.
+• Students who are already placed are not eligible.
+
+The registration link closes today at 2:00 PM:
+https://vtop.vitap.ac.in/pat/freshworks-ppt
+
+Regards,
+Career Development Centre
+VIT-AP University`
+      }
+    ]
+  },
+  {
+    from: "noreply.sdc",
+    subj: "VTOP Login OTP Needed",
+    prev: "VTOP Login Verification — One-Time Password. Your VTOP OTP is 4 8 2 1 9 3. It is valid for the next 10 minutes.",
+    time: "8:42 AM",
+    day: 0,
+    h: "8:42 AM",
+    cat: "Primary",
+    avatar: "icons/senders/noreply.png",
+    unread: true,
+    important: false,
+    html: true,
+    thread: [
+      {
+        from: "noreply.sdc",
+        fromName: "Software Development Cell",
+        email: "noreply.sdc@vitap.ac.in",
+        to: [{ name: "SAI ADITYA REDDY SIRIGIRI 24BCE7123", email: ME.email }],
+        date: "",
+        day: 0,
+        h: "8:42 AM",
+        time: "8:42 AM",
+        avatar: "icons/senders/noreply.png",
+        toLine: "to me",
+        body: `VTOP Login Verification — One-Time Password
+
+We received a request to sign in to your VTOP account (aditya.24bce7123@vitapstudent.ac.in).
+
+Your one-time password is: 482193
+
+This code is valid for the next 10 minutes. Do not share it with anyone. The Software Development Cell will never ask you for this code over phone, email or chat.
+
+If you did not request this code, ignore this email and reset your VTOP password immediately from the profile menu.
+
+This is an automated message. Please do not reply to this email.
+
+Software Development Cell (SDC)
+VIT-AP University`
+      }
+    ]
+  },
+  {
+    from: "B S Chandana",
+    subj: "Mentor-Mentee Meeting-4 : Slot booking",
+    prev: "Dear mentees, the fourth mentor-mentee meeting will be held this Friday. Book your slot before tomorrow 5 PM.",
+    time: "8:10 AM",
+    day: 0,
+    h: "8:10 AM",
+    cat: "Primary",
+    avatar: "icons/senders/chandana.png",
+    unread: true,
+    important: true,
+    threaded: false,
+    thread: [
+      {
+        from: "B S Chandana",
+        fromName: "Sai Chandana Bolem",
+        email: "saichandana.bolen@vitap.ac.in",
+        to: [{ name: "SAI ADITYA REDDY SIRIGIRI 24BCE7123", email: ME.email }],
+        date: "",
+        day: 0,
+        h: "8:10 AM",
+        time: "8:10 AM",
+        avatar: "icons/senders/chandana.png",
+        toLine: "to me",
+        body: `Dear mentees,
+
+The fourth mentor-mentee meeting for this semester will be held this Friday.
+
+Date: 4 December 2026
+Time: 2:00 PM to 5:00 PM
+Venue: AB-2, Room 214 (SCOPE faculty cabin)
+Duration per student: 15 minutes
+
+Agenda
+1. Review of your CAT-1 and CAT-2 performance
+2. Course registration plan for the Winter Semester 2026-27
+3. NPTEL / upskilling track selection
+4. Any personal or academic concerns you want to discuss
+
+Please book your slot on the shared sheet before tomorrow 5:00 PM. Slots are allocated on a first-come, first-served basis and the last slot ends at 5:00 PM sharp.
+
+Bring your academic history printout from VTOP.
+
+Regards,
+Dr. B. Sai Chandana
+Associate Professor Grade 2, SCOPE
+VIT-AP University, Amaravati`
+      }
+    ]
+  },
+
   /* 1 — PAT VIT-AP webinar (fully funded scholarships) */
   {
     from: "PAT VIT-AP",
     subj: "Fwd: Webinar on Unlocking Fully Funded Scholarships, RA/TA-ships & Fellowships",
     prev: "Dear Students, Planning for higher studies or research abroad? Join the CDC webinar on 3rd December 2026 at 6:30 PM IST.",
-    time: "11:16 AM",
+
+    day: 1,
+    h: "11:16 AM",
     cat: "Primary",
     avatar: "icons/senders/pat_placement.png",
     unread: true,
@@ -79,7 +227,9 @@ PAT VIT-AP`
     count: 3,
     subj: "Commencement of Winter Semester 2026-27 Classes for Seniors and Freshers.",
     prev: "Dear Students and Faculty Members, Only theory classes scheduled in AB1 and AB2 will go online. Labs will be conducted offline only.",
-    time: "10:49 AM",
+
+    day: 1,
+    h: "10:49 AM",
     cat: "Primary",
     avatar: "icons/senders/deanacad.png",
     unread: true,
@@ -170,7 +320,9 @@ Please make a note of it`
     from: "Coordinator Social Media Committee",
     subj: "YouTube Livestream - Inaugural Session of VIT-AP University",
     prev: "Dear All, Greetings! The inaugural session of VIT-AP University will be livestreamed on our official YouTube channel.",
-    time: "10:14 AM",
+
+    day: 1,
+    h: "10:14 AM",
     cat: "Primary",
     avatar: "icons/senders/coordinator.png",
     unread: true,
@@ -199,7 +351,9 @@ VIT-AP University`
     from: "noreply.sdc",
     subj: "VTOP Login OTP Needed",
     prev: "VTOP Login Verification — One-Time Password Request. Use the OTP to complete your login. It expires in 3 minutes.",
-    time: "8:24 AM",
+
+    day: 1,
+    h: "8:24 AM",
     cat: "Updates",
     avatar: "icons/senders/noreply.png",
     unread: true,
@@ -228,7 +382,9 @@ This is an automated message. Please do not reply to this email.`
     from: "Deputy Director International Re...",
     subj: "Fwd: Webinar on Master's Study Opportunities in France",
     prev: "Forwarded message — information about master's study opportunities and scholarships in France.",
-    time: "7:31 AM",
+
+    day: 1,
+    h: "7:31 AM",
     cat: "Primary",
     avatar: "icons/senders/international.png",
     tag: "Forwarded message",
@@ -255,7 +411,9 @@ VIT-AP University`
     from: "B S Chandana",
     subj: "Reg: Mentee Leave Permission",
     prev: "Dear Mam, I am writing to kindly request your permission to leave the college premises immediately after the completion of my classes…",
-    time: "2:36 PM",
+
+    day: 1,
+    h: "2:41 PM",
     cat: "Primary",
     avatar: "icons/senders/chandana.png",
     attach: "Timetable 1.jpeg",
@@ -315,7 +473,9 @@ saichandana.bolen@vitap.ac.in`
     from: "AWS Training & Certification - Delivered.",
     subj: "You're AWS Certified! Ready to add AI skills to your profile?",
     prev: "Dear SAI ADITYA REDDY SIRIGIRI, Congratulations on earning your AWS Certification!",
-    time: "1 Dec",
+
+    day: 2,
+    h: "11:05 AM",
     cat: "Updates",
     avatar: "icons/senders/aws.png",
     unread: false,
@@ -341,7 +501,9 @@ AWS Training and Certification`
     from: "Deputy Director IIEC",
     subj: "Corrigendum: Call for Proposal Submission for Funding under AI for India 2.0",
     prev: "Dear All, Please note a correction in the dates mentioned in the trailing email.",
-    time: "1 Dec",
+
+    day: 2,
+    h: "10:20 AM",
     cat: "Primary",
     avatar: "icons/senders/iiec.png",
     attach: "Corrigendum_Call_for_Proposals.pdf",
@@ -377,7 +539,9 @@ On Tue, Dec 01, 2026 01:50 PM, Deputy Director IIEC <deputydir.iiec@vitap.ac.in>
     from: "PAT VIT-AP",
     subj: "Campus Placements 2027 — Pre-Placement Talk with Infosys",
     prev: "Dear Students, Infosys will conduct a pre-placement talk on 5 December 2026. Registration on VTOP closes on 4 December.",
-    time: "9:52 AM",
+
+    day: 2,
+    h: "9:40 AM",
     cat: "Primary",
     avatar: "icons/senders/pat_placement.png",
     unread: true,
@@ -430,7 +594,9 @@ Placement & Training Cell (PAT)`
     from: "Assistant Director I Intern...",
     subj: "2027 VIT-UCI Engineering Program — Recruitment and Information Session",
     prev: "Dear Students, Tomorrow evening attend this session if you are interested in the proposed pathway with UCIrvine, USA...",
-    time: "1 Dec",
+
+    day: 2,
+    h: "9:12 AM",
     cat: "Primary",
     avatar: "icons/senders/assistant_ir.png",
     unread: false,
@@ -515,7 +681,9 @@ VIT-AP University`
     from: "Deputy Director IIEC",
     subj: "V-LAUNCH Seed Grant — Proposal Submission Deadline Extended",
     prev: "Dear All, Please note a correction in the dates mentioned in the trailing email. The correct dates are...",
-    time: "1 Dec",
+
+    day: 3,
+    h: "4:30 PM",
     cat: "Primary",
     avatar: "icons/senders/iiec.png",
     unread: false,
@@ -583,7 +751,9 @@ VIT-AP University, Amaravati`
     from: "Deputy Director IIEC",
     subj: "V-LAUNCH® Internal Seed Grant Scheme — Call for Proposals",
     prev: "Dear All, V-LAUNCH® is VIT-AP University's Internal Seed Grant Scheme, established to foster a culture of product development.",
-    time: "30 Nov",
+
+    day: 3,
+    h: "3:15 PM",
     cat: "Primary",
     avatar: "icons/senders/iiec.png",
     unread: false,
@@ -623,7 +793,9 @@ VIT-AP University, Amaravati`
     from: "Assistant Director I Intern...",
     subj: "VIT-UCI 3+2 Pathway — Application Window Open for 2027",
     prev: "Dear Students, The application window for the 2027 VIT-UCI 3+2 Engineering Program is now open on the IR portal.",
-    time: "1 Dec",
+
+    day: 3,
+    h: "11:50 AM",
     cat: "Primary",
     avatar: "icons/senders/assistant_ir.png",
     unread: false,
@@ -661,7 +833,9 @@ VIT-AP University`
     from: "Dean Academics",
     subj: "Freshers' FAT Examination Schedule and Hall Allotment",
     prev: "Dear Students, The Freshers' FAT examination will be held from 15 December 2026. Hall allotment is available on VTOP.",
-    time: "30 Nov",
+
+    day: 4,
+    h: "5:10 PM",
     cat: "Primary",
     avatar: "icons/senders/deanacad.png",
     unread: false,
@@ -694,7 +868,9 @@ VIT-AP University`
     from: "noreply.sdc",
     subj: "Biometric Attendance System — Registration on VTOP",
     prev: "Dear VITian, The biometric attendance system will be enabled from 8 December 2026. Complete your registration on VTOP.",
-    time: "30 Nov",
+
+    day: 4,
+    h: "10:05 AM",
     cat: "Updates",
     avatar: "icons/senders/noreply.png",
     unread: false,
@@ -726,7 +902,9 @@ const EXTRA = [
     from: "Rafael Gonzalez Macho (Classroom)",
     subj: "Notification settings FRL1004 - BASIC SPANISH - 2026-27",
     prev: "You are receiving this email because you turned on notifications for FRL1004 - Basic Spanish.",
-    time: "25 Nov",
+
+    day: 1,
+    h: "6:02 PM",
     cat: "Updates",
     avatar: "icons/senders/rafael.png",
     unread: false,
@@ -767,7 +945,9 @@ Google Classroom`
     from: "Deputy Director International Relations.",
     subj: "Fwd: Wake Forest University School of Business - MSBA International Program",
     prev: "Kind Attention: Final Year Students -------- Forwarded message -------- Program: Master of Science in Business Analytics.",
-    time: "25 Nov",
+
+    day: 1,
+    h: "11:48 AM",
     cat: "Primary",
     avatar: "icons/senders/person_blue.png",
     unread: false,
@@ -827,7 +1007,9 @@ VIT-AP University, Amaravati`
     from: "Transport Service VIT-AP",
     subj: "Transport Registration and Fee Payment - Winter Semester 2026-27",
     prev: "Dear Freshers, Greetings from Transport Services. The registration window for bus routes is now open.",
-    time: "25 Nov",
+
+    day: 1,
+    h: "4:40 PM",
     cat: "Primary",
     avatar: "icons/senders/person_blue.png",
     unread: false,
@@ -899,7 +1081,9 @@ VIT-AP University`
     from: "Controller of Examinations",
     subj: "Fall Semester (2026-27) FAT - Rescheduling of Examinations",
     prev: "VIT-AP/2026/CoE/Assessment/25 25-11-2026. The FAT scheduled on 27 November 2026 stands rescheduled.",
-    time: "25 Nov",
+
+    day: 1,
+    h: "3:05 PM",
     cat: "Primary",
     avatar: "icons/senders/person_blue.png",
     unread: false,
@@ -941,7 +1125,9 @@ VIT-AP University, Amaravati`
     from: "Deeksha Saini",
     subj: "Academic Upskilling & Certification Programme - Mandatory Registration",
     prev: "Dear Students, All students must complete the upskilling registration on VTOP before 3 December 2026.",
-    time: "25 Nov",
+
+    day: 1,
+    h: "6:30 PM",
     cat: "Primary",
     avatar: "icons/senders/person_blue.png",
     unread: false,
@@ -1022,7 +1208,9 @@ Academic Office, VIT-AP University`
     from: "REGISTRAR VIT-AP",
     subj: "Circular - Holiday to University for Local Body Elections",
     prev: "VIT-AP/Regr/HR/2026-27/08 24-11-2026 CIRCULAR. The university will remain closed on 26 November 2026.",
-    time: "24 Nov",
+
+    day: 2,
+    h: "5:10 PM",
     cat: "Primary",
     avatar: "icons/senders/registrar.png",
     unread: false,
@@ -1062,7 +1250,9 @@ VIT-AP University, Amaravati`
     from: "Google",
     subj: "Security alert",
     prev: "A new sign-in on Windows aditya.24bce7123@vitapstudent.ac.in",
-    time: "24 Nov",
+
+    day: 2,
+    h: "8:12 PM",
     cat: "Updates",
     avatar: "icons/senders/google_g.png",
     unread: false,
@@ -1102,7 +1292,9 @@ You received this email to let you know about important changes to your Google A
     from: "REGISTRAR VIT-AP",
     subj: "Circular - List of Holidays for Calendar Year 2027",
     prev: "VIT-AP/Regr/HR/2026-27/11 30-11-2026 CIRCULAR. The list of holidays for 2027 is enclosed.",
-    time: "30 Nov",
+
+    day: 2,
+    h: "11:00 AM",
     cat: "Primary",
     avatar: "icons/senders/registrar.png",
     unread: false,
@@ -1153,7 +1345,9 @@ VIT-AP University, Amaravati`
     from: "Transport Manager",
     subj: "Extension of Transport Registration Deadline",
     prev: "Dear Students, This is to inform you that the transport registration deadline is extended to 4 December 2026.",
-    time: "30 Nov",
+
+    day: 2,
+    h: "10:05 AM",
     cat: "Primary",
     avatar: "icons/senders/person_blue.png",
     unread: false,
@@ -1194,7 +1388,9 @@ VIT-AP University`
     from: "Im mad Murali Krishna",
     subj: "INC certificate evalution reg join at 7PM on the group",
     prev: "Dear all Join in the watsapp group https://chat.whatsapp.com/INC2026-cert",
-    time: "30 Nov",
+
+    day: 2,
+    h: "6:52 PM",
     cat: "Primary",
     avatar: "icons/senders/person_grey.png",
     unread: false,
@@ -1261,7 +1457,9 @@ Murali Krishna`
     from: "Dean SCOPE",
     subj: "Important : SCOPE_NPTEL_Course_List_FALL_2026",
     prev: "On Thu, Jul 23, 2026 at 6:21 PM Dean SCOPE wrote: Dear Students, the NPTEL course list for Fall 2026 is attached.",
-    time: "30 Nov",
+
+    day: 2,
+    h: "4:20 PM",
     cat: "Primary",
     avatar: "icons/senders/dean.png",
     unread: false,
@@ -1345,7 +1543,9 @@ VIT-AP University`
     from: "Deputy Director, Student Welfare",
     subj: "Mandatory Participation & Registration - Student Welfare Orientation",
     prev: "Dear All, Reminder As per the directions of the Vice Chancellor, the orientation is mandatory for all first year students.",
-    time: "30 Nov",
+
+    day: 2,
+    h: "5:45 PM",
     cat: "Primary",
     avatar: "icons/senders/person_blue.png",
     unread: true,
