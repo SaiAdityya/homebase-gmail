@@ -676,11 +676,14 @@
   .account-expand {
     width: 24px; height: 40px; border-radius: 14px; background: var(--acct-icon-bg);
     color: var(--acct-text); display: grid; place-items: center;
-    transition: transform .2s;
+    transition: background .2s;
   }
-  .account-expand.open { transform: rotate(180deg); }
-  .account-switcher { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
-  .account-switcher.open { max-height: 150px; }
+  .account-expand svg { transition: transform .22s cubic-bezier(.2,0,0,1); }
+  .account-expand.open svg { transform: rotate(180deg); }
+  /* collapse to zero and open to exactly the content height (62px) so the card
+     never overshoots and snaps back */
+  .account-switcher { max-height: 0; overflow: hidden; transition: max-height .22s cubic-bezier(.2,0,0,1); }
+  .account-switcher.open { max-height: 62px; }
   .account-switcher-inner { margin: 0 8px; padding: 5px 8px 12px; border-top: 1px solid var(--outline-variant); }
   .switcher-action {
     width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 12px;
@@ -1536,7 +1539,7 @@
     }).join("");
   }
 
-  function detailsBlock(msg){
+  function detailsBlock(msg, mail){
     var to = recipientBlock(msg.to);
     var cc = recipientBlock(msg.cc);
     var rows = "";
@@ -1544,10 +1547,11 @@
       '<div class="n">'+esc(msg.fromName || msg.from)+'</div><div class="e">'+esc(msg.email||"")+'</div></div></div>';
     if (to) rows += '<div class="drow"><div class="lbl">To</div><div class="val">'+to+'</div></div>';
     if (cc) rows += '<div class="drow"><div class="lbl">cc</div><div class="val">'+cc+'</div></div>';
+    var _mail = mail || {};
     var _mSrc = Object.assign({}, msg, {
-      day: (typeof msg.day === "number") ? msg.day : ((typeof m.day === "number") ? m.day : null),
-      h: msg.h || m.h,
-      base: msg.base || m.base
+      day: (typeof msg.day === "number") ? msg.day : ((typeof _mail.day === "number") ? _mail.day : null),
+      h: msg.h || _mail.h,
+      base: msg.base || _mail.base
     });
     var _md = (typeof _mSrc.day === "number") ? mailDate(_mSrc) : null;
     var _dateTxt = _md ? longDate(_md) : msg.date;
@@ -1575,7 +1579,7 @@
     '</div></div>';
     html += '<div class="subrow"><button class="who sub-toggle" aria-label="'+(open?'Hide details':'Show details')+'">'+esc(who)+'</button>'+
       '<button class="toggle-btn" aria-label="'+(open?'Hide details':'Show details')+'" aria-expanded="'+(open?'true':'false')+'">'+chevronIcon(open)+'</button></div>';
-    if (open) html += detailsBlock(msg);
+    if (open) html += detailsBlock(msg, m);
     if (msg.html && m.html){
       html += '<img class="dmock" src="icons/vtop-otp.png" alt="VTOP one-time password email">';
     }
@@ -1865,6 +1869,15 @@
   }
 
   function wireDetail(m, msgs, last){
+    $("detailStar").onclick = function(){
+      m.starred = !m.starred; save(); renderDetail(); renderList(); renderBadge();
+    };
+    $("summariseBtn").onclick = function(){ toast("Summary is not available in this demo"); };
+    wireMsgHandlers(m, msgs, last);
+    wireTiles(msgs);
+  }
+
+  function wireTiles(msgs){
     var tiles = document.querySelectorAll("#detailBody .att-tile");
     for (var ti=0; ti<tiles.length; ti++){
       tiles[ti].onclick = function(){
@@ -1873,17 +1886,23 @@
         openAttachment(a.src, a.name);
       };
     }
-    $("detailStar").onclick = function(){
-      m.starred = !m.starred; save(); renderDetail(); renderList(); renderBadge();
-    };
-    $("summariseBtn").onclick = function(){ toast("Summary is not available in this demo"); };
+  }
+
+  function wireMsgHandlers(m, msgs, last){
     Array.prototype.forEach.call($("detailBody").querySelectorAll(".msg"), function(card){
       var idx = +card.dataset.msg;
-      var flip = function(){
+      var flip = function(e){
+        if (e) { e.preventDefault(); e.stopPropagation(); }
         expandedMsgs[idx] = !expandedMsgs[idx];
-        renderDetail();
-        var again = $("detailBody").querySelector('.msg[data-msg="'+idx+'"] .toggle-btn');
-        if (again) again.focus({preventScroll:true});
+        var body = $("detailBody");
+        var keepTop = body.scrollTop;      // the reading position must not move
+        var fresh = document.createElement("div");
+        fresh.innerHTML = renderMessage(m, msgs[idx], idx, msgs.length);
+        var node = fresh.firstElementChild;
+        if (node && card.parentNode) card.parentNode.replaceChild(node, card);
+        body.scrollTop = keepTop;
+        wireMsgHandlers(m, msgs, last);
+        wireTiles(msgs);
       };
       var toggle = card.querySelector(".toggle-btn");
       if (toggle) toggle.onclick = flip;
@@ -1985,7 +2004,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v34";
+  var BUILD = "gmail-m3-v35";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
