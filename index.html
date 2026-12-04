@@ -882,6 +882,7 @@
       time: last.time || m.time,
       day: (typeof last.day === "number" ? last.day : m.day),
       h: last.h || m.h,
+      base: last.base || m.base,
       date: last.date || m.date,
       avatar: last.avatar || m.avatar,
       prev: prev || m.prev,
@@ -935,16 +936,34 @@
      every render from the device clock, so yesterday's mail reads as a clock
      time today, becomes "Yesterday"/a weekday tomorrow and keeps ageing. */
   var DAY_MS = 86400000;
-  function mailDate(m){
-    if (!m || typeof m.day !== "number") return null;
-    var t = (m.h || "12:00 AM").trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  /* Anchors are pinned to an absolute calendar date (base) so every launch
+     recomputes the age from the real clock — a mail that was "today" when the
+     build shipped automatically becomes "Yesterday" tomorrow and a date later.
+     When base is absent the day offset is counted from the current time. */
+  function parseClock(txt){
+    var t = (txt || "12:00 AM").trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
     var hh = t ? parseInt(t[1],10) % 12 : 0, mm = t ? parseInt(t[2],10) : 0;
     if (t && /pm/i.test(t[3])) hh += 12;
+    return { h: hh, m: mm };
+  }
+  function mailDate(m){
+    if (!m || typeof m.day !== "number") return null;
+    var c = parseClock(m.h);
     var d = new Date();
     d.setHours(0,0,0,0);
+    if (m.base){
+      var b = String(m.base).split("-");
+      d.setFullYear(+b[0], (+b[1]) - 1, +b[2]);
+    }
     d.setDate(d.getDate() - m.day);
-    d.setHours(hh, mm, 0, 0);
+    d.setHours(c.h, c.m, 0, 0);
     return d;
+  }
+  function dayDiff(d){
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var that  = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    return Math.round((today - that) / DAY_MS);
   }
   function clockOf(d){
     var h = d.getHours(), mm = d.getMinutes();
@@ -964,15 +983,23 @@
   function stampOf(m){
     var d = mailDate(m);
     if (!d) return m && m.time ? m.time : "";
-    var now = new Date();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var that  = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-    var diff = Math.round((today - that) / DAY_MS);
+    var diff = dayDiff(d);
     if (diff <= 0) return clockOf(d);
     if (diff === 1) return "Yesterday";
-    if (diff < 7) return shortDate(d);
     return shortDate(d);
   }
+  /* re-render the visible rows whenever the day rolls over (or the tab comes
+     back from the background), so the inbox never shows a stale "Yesterday" */
+  var _lastStampDay = null;
+  function refreshStamps(){
+    var k = new Date().toDateString();
+    if (k === _lastStampDay) return;
+    _lastStampDay = k;
+    try { renderList(); if (openId !== null && openId !== undefined) renderDetail(); } catch(e){}
+  }
+  setInterval(refreshStamps, 60000);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshStamps(); });
+  window.addEventListener("focus", refreshStamps);
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
   function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},1900); }
 
@@ -1625,7 +1652,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v30";
+  var BUILD = "gmail-m3-v31";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
