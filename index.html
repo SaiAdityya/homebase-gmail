@@ -174,6 +174,16 @@
   /* Enough scrollable tail to clear the search header while retaining room
      above the fixed bottom navigation. */
   #list::after { content:""; display:block; height:calc(env(safe-area-inset-bottom) + 150px); }
+  /* Infinite scroll: a quiet spinner that never shifts the layout. It lives in
+     the existing tail spacer, so the inbox geometry stays exactly as before. */
+  #loadMore { display: none; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; height: 54px; margin: 0; color: var(--on-surface-variant); font-size: 12.5px; }
+  #loadMore.show { display: flex; }
+  #loadMore .lspin { width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--outline-variant); border-top-color: var(--primary);
+    animation: lspin .8s linear infinite; }
+  #loadMore.done .lspin { animation: none; border-top-color: var(--outline-variant); }
+  @keyframes lspin { to { transform: rotate(360deg); } }
   .card {
     position: relative;
     background: var(--surface-lowest);
@@ -724,6 +734,7 @@
     <div id="listShell">
       <div id="ptr"><div class="spin"></div></div>
       <div id="list"></div>
+      <div id="loadMore"><span class="lspin"></span><span class="ltxt">Loading…</span></div>
     </div>
   </div>
 
@@ -1145,6 +1156,40 @@
   var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 17.27 5.18 3.13-1.39-5.81L20.5 9.7l-5.95-.51L12 3.5 9.45 9.19 3.5 9.7l4.71 4.89-1.39 5.81L12 17.27Z"></path></svg>';
   var STAR_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 17.27 5.18 3.13-1.39-5.81L20.5 9.7l-5.95-.51L12 3.5 9.45 9.19 3.5 9.7l4.71 4.89-1.39 5.81L12 17.27Z"></path></svg>';
 
+
+  /* ===== Infinite inbox loading =====
+     Scrolling to the bottom asks for more mail. With no network the request
+     never resolves, so Gmail's quiet "Loading…" spinner simply stays there —
+     nothing in the inbox above it moves, and no popup is ever shown. */
+  var feed = { loading: false, armed: false };
+  function feedReset(){
+    feed.loading = false;
+    feed.armed = false;
+    var el = $("loadMore");
+    if (el) el.classList.remove("show", "done");
+  }
+  function feedTick(){
+    var el = $("loadMore");
+    if (!el || curFolder !== "Inbox" || query) return;
+    if (feed.loading) return;                 // already waiting on the network
+    feed.loading = true;
+    feed.armed = true;
+    el.classList.add("show");
+    el.classList.remove("done");
+    el.querySelector(".ltxt").textContent = "Loading…";
+    // No response ever arrives (offline), so the spinner simply stays: the
+    // inbox keeps every existing row untouched and never shows an error.
+  }
+  function feedWatch(){
+    var app = $("app");
+    if (!app || app._feedWired) return;
+    app._feedWired = true;
+    app.addEventListener("scroll", function(){
+      if (curFolder !== "Inbox" || query) return;
+      if (app.scrollTop + app.clientHeight >= app.scrollHeight - 360) feedTick();
+    }, { passive: true });
+  }
+
   function renderList(){
     var mails = visibleMails();
     if (!mails.length){
@@ -1152,6 +1197,12 @@
         '<div class="t">'+(query?"No results":"Nothing in "+curFolder)+'</div>'+
         '<div>'+(query?'No conversations match “'+esc(query)+'”':"You're all caught up")+'</div></div>';
       return;
+    }
+    var keepLoader = document.getElementById("loadMore") || document.getElementById("list").querySelector("#loadMore");
+    if (!keepLoader){
+      keepLoader = document.createElement("div");
+      keepLoader.id = "loadMore";
+      keepLoader.innerHTML = '<span class="lspin"></span><span class="ltxt">Loading…</span>';
     }
     $("list").innerHTML = mails.map(function(m){
       return '<div class="card'+(m.unread?" unread":"")+((m.attach||m.tag)?" has-meta":"")+(m.remind?" has-remind":"")+'" data-id="'+m.id+'">'+
@@ -1186,6 +1237,10 @@
         if (m){ m.starred=!m.starred; save(); renderList(); renderBadge(); }
       });
     });
+    // the loader only appears once the user has scrolled to the end; it lives
+    // inside #list so it always sits directly under the final card
+    $("list").appendChild(keepLoader);       // always the last node, under the final card
+    keepLoader.classList.toggle("show", feed.armed && curFolder === "Inbox" && !query);
   }
 
   function renderBadge(){
@@ -1837,7 +1892,7 @@
       var rep = card.querySelector(".reply-one");
       if (rep) rep.onclick = function(){ startReply(m, last); };
       var smile = card.querySelector(".react");
-      if (smile) smile.onclick = function(){ toast("Reactions are not available in this demo"); };
+      if (smile) smile.onclick = function(e){ e.stopPropagation(); };   // silent, like Gmail with no reaction set
     });
   }
 
@@ -1909,7 +1964,7 @@
   }
   $("replyBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) startReply(m, null, true); };
   $("replyOnlyBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) startReply(m, null, false); };
-  $("reactBtn").onclick = function(){ toast("Reactions are not available in this demo"); };
+  $("reactBtn").onclick = function(){};   // deliberate no-op: no popup
   $("fwdBtn").onclick = function(){ var m=state.mails.find(function(x){return x.id===openId;}); if(m) openCompose({to:"", subj:"Fwd: "+m.subj.replace(/^Fwd: /,""), body:"\n\n---------- Forwarded message ----------\nFrom: "+m.from+"\nSubject: "+m.subj+"\n\n"+(threadOf(m).slice(-1)[0].body||m.body)}); };
   $("tabMail").onclick = function(){ closeDetail(); $("app").scrollTo({top:0, behavior:"smooth"}); };
   $("tabChat").onclick = function(){ toast("Google Chat"); };
@@ -1930,7 +1985,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v33";
+  var BUILD = "gmail-m3-v34";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
@@ -1980,6 +2035,8 @@
     }).catch(function(){});
   }
 
+  feedWatch();
+  feedReset();
   renderAll();
 })();
 </script>
