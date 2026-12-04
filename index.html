@@ -1235,7 +1235,7 @@
     html += '<div class="mhead">';
     html += '<button class="disc" data-contact="'+esc(msg.from)+'" aria-label="Contact '+esc(msg.from)+'" style="background:'+avatarColor(msg.from)+'">'+(msg.avatar?'<img src="'+esc(msg.avatar)+'" alt="">':initials(msg.from))+'</button>';
     html += '<div class="meta"><div class="nm"><span class="sender">'+esc(msg.from)+'</span>'+
-            '<span class="time">'+esc(stampOf(Object.assign({}, msg, {day:(typeof msg.day==="number"?msg.day:m.day), h: msg.h||m.h})))+'</span></div></div>';
+            '<span class="time">'+esc(stampOf(Object.assign({}, msg, {day:(typeof msg.day==="number"?msg.day:m.day), h: msg.h||m.h, base: msg.base||m.base})))+'</span></div></div>';
     html += '<div class="mact">'+
       '<button class="react" aria-label="React"><span class="emoji-smile">'+smileIcon()+'</span></button>'+
       '<button class="reply-one" aria-label="Reply">'+replyIcon()+'</button>'+
@@ -1652,7 +1652,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v31";
+  var BUILD = "gmail-m3-v32";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
