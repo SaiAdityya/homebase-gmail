@@ -165,6 +165,39 @@
     height: 47px; padding: 22px 6px 0 16px; background: transparent;
     color: var(--on-surface-variant); font-size: 12px; line-height: 16px; font-weight: 400;
   }
+  /* ===== Swipe controls =====
+     Gmail's list gestures: swipe left to Archive (short) or Trash (long),
+     swipe right to toggle the star. The card follows the finger and springs
+     back if the gesture does not pass the threshold. */
+  .swipe-wrap { position: relative; margin: 0 8px; border-radius: 8px; overflow: hidden;
+    background: var(--surface); }
+  .swipe-wrap + .swipe-wrap { margin-top: 2px; }
+  .swipe-wrap > .card { margin: 0; position: relative; z-index: 2; will-change: transform; }
+  .swipe-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; border-radius: 8px; color: #fff; overflow: hidden;
+    pointer-events: none; }   /* purely visual: taps must always reach the card */
+  .swipe-bg .sact { display: flex; align-items: center; gap: 8px; opacity: 0;
+    transition: opacity .12s; flex: 0 0 auto; white-space: nowrap; }
+  /* a fixed icon slot keeps the glyph and its label from ever overlapping */
+  .swipe-bg .sact svg { width: 24px; height: 24px; flex: 0 0 24px; }
+  .swipe-bg .sact.show { opacity: 1; }
+  /* Both panels fill the row; only the one being revealed gets a colour, and the
+     action itself is padded away from the moving card edge so the icon+label
+     always travel with the finger instead of being clipped. */
+  .swipe-bg { background: transparent; }
+  .swipe-bg.left { justify-content: flex-start; padding-left: 22px; z-index: 3; }
+  .swipe-bg.right { justify-content: flex-end; padding-right: 22px; z-index: 2; }
+  .swipe-wrap.swipe-left .swipe-bg.right { background: #5f6368; }
+  .swipe-wrap.swipe-left.trashing .swipe-bg.right { background: #d93025; }
+  .swipe-wrap.swipe-right .swipe-bg.left { background: #f9ab00; }
+  .swipe-bg.right .sact.trashonly { display: none; }
+  .swipe-wrap.trashing .swipe-bg.right { background: #d93025; }
+  .swipe-wrap.trashing .swipe-bg.right .sact.archiveonly { display: none; }
+  .swipe-wrap.trashing .swipe-bg.right .sact.trashonly { display: flex; }
+  .swipe-wrap.starring .swipe-bg.left { background: #f9ab00; }
+  .swipe-bg svg { width: 22px; height: 22px; }
+  .swipe-wrap.swiping > .card { transition: none; }
+  .swipe-wrap > .card { transition: transform .22s cubic-bezier(.2,0,0,1); }
   #listShell {
     min-height: calc(100dvh - 47px);
     border-radius: 0; overflow: visible; background: transparent;
@@ -573,6 +606,9 @@
   .dsep { height:1px; background: var(--outline-variant); margin: 10px 16px; }
 
   /* ===== Toast ===== */
+  #toast.withact { display: flex; align-items: center; gap: 16px; pointer-events: auto; }
+  #toast .tact { font: inherit; font-weight: 500; color: #a8c7fa; text-transform: uppercase;
+    letter-spacing: .3px; font-size: 13px; padding: 4px 2px; }
   #toast { position:fixed; left:50%; bottom: calc(env(safe-area-inset-bottom) + 170px); transform: translateX(-50%) translateY(16px);
     background: #323232; color:#fff; padding: 12px 22px; border-radius: 10px; font-size: 14px;
     opacity:0; pointer-events:none; transition: all .25s; z-index:100; white-space:nowrap; box-shadow: var(--shadow-lg); }
@@ -1114,7 +1150,17 @@
   document.addEventListener("visibilitychange", function(){ if (!document.hidden) refreshStamps(); });
   window.addEventListener("focus", refreshStamps);
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},1900); }
+  function toast(msg, action){
+    var t=$("toast");
+    t.innerHTML = esc(msg) + (action ? '<button class="tact" type="button">'+esc(action.label)+'</button>' : '');
+    t.classList.toggle("withact", !!action);
+    t.classList.add("show");
+    if (action){
+      t.querySelector(".tact").onclick = function(){ action.fn(); t.classList.remove("show"); };
+    }
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.classList.remove("show"); }, action ? 4200 : 1900);
+  }
 
   function inFolder(m){
     if (m.trash) return curFolder==="Trash";
@@ -1242,6 +1288,7 @@
     });
     // the loader only appears once the user has scrolled to the end; it lives
     // inside #list so it always sits directly under the final card
+    wrapRows();
     $("list").appendChild(keepLoader);       // always the last node, under the final card
     keepLoader.classList.toggle("show", feed.armed && curFolder === "Inbox" && !query);
   }
@@ -1915,6 +1962,123 @@
     });
   }
 
+
+  /* ===== Swipe controls for the inbox =====
+     left  → Archive (past a little) / Trash (past a lot)
+     right → Toggle star
+     A short drag springs back and does nothing, like Gmail. */
+  var SWIPE = { open: 86, trash: 220, lock: 12 };
+  function swipeIcons(){
+    return {
+      arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"></rect><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8"></path><path d="M10 12h4"></path></svg>',
+      trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7"></path></svg>',
+      star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 17.27 5.18 3.13-1.39-5.81L20.5 9.7l-5.95-.51L12 3.5 9.45 9.19 3.5 9.7l4.71 4.89-1.39 5.81L12 17.27Z"></path></svg>'
+    };
+  }
+  function wrapRows(){
+    Array.prototype.forEach.call($("list").querySelectorAll(".card:not(.swipe-ready)"), function(card){
+      var w = document.createElement("div");
+      w.className = "swipe-wrap";
+      var I = swipeIcons();
+      w.innerHTML = '<div class="swipe-bg left"><span class="sact starring">'+I.star+'</span></div>' +
+                    '<div class="swipe-bg right"><span class="sact archiveonly">'+I.arch+'</span>' +
+                    '<span class="sact trashonly">'+I.trash+'</span></div>';
+      card.parentNode.insertBefore(w, card);
+      w.appendChild(card);
+      card.classList.add("swipe-ready");
+      wireSwipe(w, card);
+    });
+  }
+  function wireSwipe(wrap, card){
+    var x0 = 0, y0 = 0, dx = 0, dragging = false, decided = false, horiz = false, t0 = 0;
+    var bgLeft = wrap.querySelector(".swipe-bg.left");
+    var bgRight = wrap.querySelector(".swipe-bg.right");
+    function reset(){
+      wrap.classList.remove("swiping", "trashing", "starring", "swipe-left", "swipe-right");
+      card.style.transform = "";
+      bgLeft.querySelector(".sact").classList.remove("show");
+      bgRight.querySelectorAll(".sact").forEach(function(el){ el.classList.remove("show"); });
+    }
+    card.addEventListener("touchstart", function(e){
+      if (e.touches.length !== 1) return;
+      var t = e.touches[0];
+      x0 = t.clientX; y0 = t.clientY; dx = 0; t0 = Date.now();
+      dragging = true; decided = false; horiz = false;
+    }, { passive: true });
+    card.addEventListener("touchmove", function(e){
+      if (!dragging) return;
+      var t = e.touches[0];
+      var mx = t.clientX - x0, my = t.clientY - y0;
+      if (!decided){
+        if (Math.abs(mx) < SWIPE.lock && Math.abs(my) < SWIPE.lock) return;
+        decided = true;
+        horiz = Math.abs(mx) > Math.abs(my) * 1.2;
+        if (horiz) wrap.classList.add("swiping");
+      }
+      if (!horiz) return;
+      e.preventDefault();
+      dx = mx;
+      card.style.transform = "translate3d(" + dx + "px,0,0)";
+      wrap.classList.toggle("swipe-left", dx < 0);
+      wrap.classList.toggle("swipe-right", dx > 0);
+      var trashing = dx < -SWIPE.trash;
+      wrap.classList.toggle("trashing", trashing);
+      wrap.classList.toggle("starring", dx > SWIPE.open);
+      bgLeft.querySelector(".sact").classList.toggle("show", dx > 10);
+      bgRight.querySelector(".trashonly").classList.toggle("show", trashing);
+      bgRight.querySelector(".archiveonly").classList.toggle("show", dx < -10 && !trashing);
+    }, { passive: false });
+    function end(){
+      if (!dragging) return;
+      dragging = false;
+      if (!horiz){ reset(); return; }
+      var quick = (Date.now() - t0) < 260 && Math.abs(dx) > 46;
+      var id = +card.dataset.id;
+      var m = state.mails.find(function(x){ return x.id === id; });
+      if (dx < 0 && (Math.abs(dx) > SWIPE.open || quick)){
+        var toTrash = Math.abs(dx) > SWIPE.trash || (quick && Math.abs(dx) > 150);
+        card.style.transform = "translate3d(-100%,0,0)";
+        setTimeout(function(){
+          if (!m) return;
+          toTrash ? swipeTrash(id) : swipeArchive(id);
+        }, 170);
+        return;
+      }
+      if (dx > 0 && (dx > SWIPE.open || quick)){
+        card.style.transform = "translate3d(100%,0,0)";
+        setTimeout(function(){ swipeStar(id); }, 170);
+        return;
+      }
+      wrap.classList.remove("swiping");
+      card.style.transform = "";
+      setTimeout(reset, 220);
+    }
+    card.addEventListener("touchend", end, { passive: true });
+    card.addEventListener("touchcancel", end, { passive: true });
+    // a tap that never became a swipe must still open the mail
+    card.addEventListener("click", function(e){
+      if (Math.abs(dx) > 8){ e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  }
+  function swipeArchive(id){
+    var m = state.mails.find(function(x){ return x.id === id; });
+    if (!m) return;
+    m.archived = true; save(); renderList(); renderBadge();
+    toast("Conversation archived", { label: "Undo", fn: function(){ m.archived = false; save(); renderAll(); } });
+  }
+  function swipeTrash(id){
+    var m = state.mails.find(function(x){ return x.id === id; });
+    if (!m) return;
+    m.trash = true; save(); renderList(); renderBadge();
+    toast("Moved to Trash", { label: "Undo", fn: function(){ m.trash = false; save(); renderAll(); } });
+  }
+  function swipeStar(id){
+    var m = state.mails.find(function(x){ return x.id === id; });
+    if (!m) return;
+    m.starred = !m.starred; save(); renderList(); renderBadge();
+    toast(m.starred ? "Starred" : "Removed star");
+  }
+
   function openMail(id){
     var m = state.mails.find(function(x){return x.id===id;}); if(!m) return;
     openId = id; m.unread = false; save(); expandedMsgs = {}; renderAll();
@@ -2004,7 +2168,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v35";
+  var BUILD = "gmail-m3-v36";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
