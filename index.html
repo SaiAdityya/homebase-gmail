@@ -293,6 +293,57 @@
     transform: translateX(100%); transition: transform .28s cubic-bezier(.32,.72,0,1); }
   .view.open { transform: translateX(0); }
   /* ---------- Contact / sender card ---------- */
+  /* ===== Settings · mail date editor ===== */
+  .settingbtn { display: flex; align-items: center; gap: 18px; width: 100%; padding: 15px 16px;
+    border: 0; background: none; color: var(--on-surface); font: inherit; font-size: 15px;
+    text-align: left; border-radius: 14px; cursor: pointer; }
+  .settingbtn:active { background: var(--surface-container); }
+  .settingbtn span { flex: 1 1 auto; }
+  .settingview { background: var(--surface); }
+  .settingview[hidden] { display: none !important; }
+  .set-scroll { flex: 1 1 auto; overflow-y: auto; padding: 4px 16px calc(env(safe-area-inset-bottom) + 28px); }
+  .set-lead { margin: 4px 2px 18px; font-size: 13.5px; line-height: 20px; color: var(--on-surface-variant); }
+  .set-mail { border-radius: 16px; background: var(--surface-lowest); margin-bottom: 10px; overflow: hidden; }
+  .set-mail.auto { box-shadow: inset 0 0 0 1px var(--outline-variant); }
+  .set-mail-top { display: flex; align-items: center; gap: 12px; padding: 13px 14px; }
+  .set-mail-top .disc { width: 38px; height: 38px; flex: 0 0 38px; font-size: 16px; }
+  .set-mail-txt { flex: 1 1 auto; min-width: 0; }
+  .set-from { font-size: 14.5px; color: var(--on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .set-subj { font-size: 12.5px; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .set-when { font: inherit; font-size: 13px; color: var(--primary); background: none; border: 0; cursor: pointer;
+    padding: 6px 0 6px 6px; flex: 0 0 auto; }
+  .set-picker { padding: 0 14px 14px; }
+  .set-preview { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--on-surface-variant); padding-bottom: 12px; }
+  .set-chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 5px 12px;
+    font-size: 12.5px; background: var(--primary-container); color: var(--on-primary-container); }
+  .set-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .set-dow, .set-day { display: grid; place-items: center; height: 38px; border-radius: 999px; border: 0;
+    font: inherit; font-size: 13.5px; cursor: default; }
+  .set-dow { color: var(--on-surface-variant); font-size: 11.5px; height: 26px; }
+  .set-day { background: none; color: var(--on-surface-variant); cursor: pointer; }
+  .set-day.in { color: var(--on-surface); }
+  .set-day.on { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  .set-calnav { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 8px; }
+  .set-calnav b { font-size: 13.5px; font-weight: 500; color: var(--on-surface); }
+  .set-calnav button { border: 0; background: none; color: var(--on-surface-variant); cursor: pointer;
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; }
+  .set-calnav button:active { background: var(--surface-container); }
+  .set-quick { display: flex; gap: 8px; padding: 0 0 12px; }
+  .set-quick button { font: inherit; font-size: 12.5px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--outline-variant); background: none; color: var(--on-surface); }
+  .set-quick button.on { background: var(--primary-container); border-color: transparent; color: var(--on-primary-container); }
+  .set-time input::-webkit-outer-spin-button, .set-time input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .set-time input { -moz-appearance: textfield; width: 62px; text-align: center; }
+  .set-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .set-row label { font-size: 13px; color: var(--on-surface-variant); }
+  .set-time { display: flex; gap: 8px; }
+  .set-time input, .set-time select { font: inherit; font-size: 14px; padding: 9px 10px; border-radius: 10px;
+    border: 1px solid var(--outline-variant); background: var(--surface-lowest); color: var(--on-surface); }
+  .set-reset { font: inherit; font-size: 13px; color: var(--primary); background: none; border: 0; cursor: pointer; padding: 8px 0; }
+  .set-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 20px 0 0; }
+  .set-foot button { font: inherit; font-size: 14.5px; border: 0; border-radius: 999px; padding: 11px 22px; cursor: pointer; }
+  .set-foot .ghost { background: none; color: var(--primary); }
+  .set-foot .solid { background: var(--primary); color: #fff; font-weight: 500; }
   .contactview { background: var(--surface); }
   .contactview [hidden] { display: none !important; }
   .contact-scroll { flex: 1 1 auto; overflow-y: auto; padding: 6px 0 calc(env(safe-area-inset-bottom) + 24px); }
@@ -726,6 +777,27 @@
 </div>
 
 <!-- Contact / sender card (opened by tapping an avatar) -->
+<div class="view settingview" id="settings" hidden>
+  <div class="dnav">
+    <div class="left">
+      <button class="iconbtn" id="setBackBtn" aria-label="Back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m14 6-6 6 6 6"></path></svg>
+      </button>
+    </div>
+    <div class="dtitle">Settings</div>
+    <div class="right"></div>
+  </div>
+  <div class="set-scroll">
+    <p class="set-lead">Pick a new date and time for any of the top five mails. The inbox shows <b>the clock time</b> for today,
+      <b>Yesterday</b> for one day ago and a short date before that — so whatever you choose keeps updating by itself.</p>
+    <div id="setMails"></div>
+    <div class="set-foot">
+      <button class="ghost" id="setCancel">Cancel</button>
+      <button class="solid" id="setSave">Save</button>
+    </div>
+  </div>
+</div>
+
 <div class="view contactview" id="contact">
   <div class="dnav">
     <div class="left">
@@ -880,6 +952,7 @@
       fromName: last.fromName || m.fromName,
       email: last.email || m.email,
       time: last.time || m.time,
+      seedBase: m.base || last.base,
       day: (typeof last.day === "number" ? last.day : m.day),
       h: last.h || m.h,
       base: last.base || m.base,
@@ -918,8 +991,29 @@
     var mails = SOURCE.map(function(m,i){ return Object.assign({id:i, unread: false, archived:false, sent:false, starred: !!m.starred, trash:false}, m); });
     return { mails: mails, cat: "Primary", nextId: mails.length, folder: "Inbox" };
   }
-  function save(){ try { localStorage.setItem("gmail_m3_v6", JSON.stringify(state)); } catch(e){} }
+  function save(){
+    try { localStorage.setItem("gmail_m3_v6", JSON.stringify(state)); } catch(e){}
+    // user-chosen dates are kept separately so a rebuilt seed can never wipe them
+    try {
+      var ov = {};
+      state.mails.forEach(function(m){ if (m.realBase) ov[m.id] = { base: m.base, h: m.h, real: m.realBase }; });
+      localStorage.setItem("gmail_dates_v1", JSON.stringify(ov));
+    } catch(e){}
+  }
+  function applyDateOverrides(){
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem("gmail_dates_v1")); } catch(e){}
+    if (!raw) return;
+    state.mails.forEach(function(m){
+      var o = raw[m.id];
+      if (!o) return;
+      m.base = o.base; m.day = 0; m.h = o.h; m.time = o.h; m.realBase = o.real;
+      var t = m.thread && m.thread[m.thread.length - 1];
+      if (t){ t.base = o.base; t.h = o.h; t.time = o.h; t.day = 0; }
+    });
+  }
   var state = load();
+  applyDateOverrides();
   var curCat = state.cat || "Primary";
   var curFolder = state.folder || "Inbox";
   var query = "";
@@ -958,6 +1052,11 @@
     d.setDate(d.getDate() - m.day);
     d.setHours(c.h, c.m, 0, 0);
     return d;
+  }
+  function clockFromHM(hm){          // "14:05" -> "2:05 PM"
+    var a = String(hm || "09:00").split(":");
+    var c = parseClock(((+a[0]) % 12 || 12) + ":" + (a[1] || "00") + " " + ((+a[0] >= 12) ? "PM" : "AM"));
+    return clockOf(new Date(2026, 0, 1, c.h, c.m));
   }
   function dayDiff(d){
     var now = new Date();
@@ -1114,7 +1213,8 @@
       imp:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 5l2 14h12l2-14M10 10v5m4-5v5"></path></svg>',
       sched:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>',
       spam:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5m0 3v.01"></path></svg>',
-      trash:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7"></path></svg>'
+      trash:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7"></path></svg>',
+      gear:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.09a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.09a1.6 1.6 0 0 0 1.47-1.05 1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.6 1.6 0 0 0 1.77.32H9a1.6 1.6 0 0 0 .97-1.47V3a2 2 0 1 1 4 0v.09a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.32 1.77V9a1.6 1.6 0 0 0 1.47.97H21a2 2 0 1 1 0 4h-.09a1.6 1.6 0 0 0-1.47.97Z"></path></svg>'
     };
     var html = item("Inbox", I.inbox, unread) +
       item("Starred", I.star, star) +
@@ -1126,14 +1226,184 @@
       item("Important", I.imp, 0) +
       item("Scheduled", I.sched, 0) +
       item("Spam", I.spam, 0) +
-      item("Trash", I.trash, state.mails.filter(function(m){return m.trash;}).length);
+      item("Trash", I.trash, state.mails.filter(function(m){return m.trash;}).length) +
+      '<div class="dsep"></div>' +
+      '<button class="settingbtn" id="openSettings" type="button">' + I.gear + '<span>Settings</span></button>';
     $("dlist").innerHTML = html;
+    $("openSettings").onclick = function(){ closeDrawer(); openSettings(); };
     Array.prototype.forEach.call($("dlist").querySelectorAll(".ditem"), function(d){
       d.onclick = function(){
         curFolder = d.dataset.folder; state.folder = curFolder; save();
         closeDrawer(); renderAll();
       };
     });
+  }
+
+
+  /* ===== Settings · edit the dates of the top five mails ===== */
+  var setDraft = null;          // working copy while the Settings sheet is open
+  function topFiveIds(){
+    return state.mails.filter(function(m){ return inFolder(m); }).slice(0, 5).map(function(m){ return m.id; });
+  }
+  function ymd(d){
+    function p(n){ return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function isoToDate(iso){
+    var a = String(iso).split("-");
+    return new Date(+a[0], (+a[1]) - 1, +a[2]);
+  }
+  function openSettings(){
+    var ids = topFiveIds();
+    setDraft = ids.map(function(id){
+      var m = state.mails.find(function(x){ return x.id === id; });
+      var d = mailDate(m) || new Date();
+      var hh = d.getHours(), mm = d.getMinutes();
+      return { id: id, from: m.from, subj: m.subj, avatar: m.avatar, iso: ymd(d),
+               mcur: ymd(d).slice(0, 7),
+               time: (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm };
+    });
+    renderSettings();
+    $("settings").hidden = false;
+    requestAnimationFrame(function(){ $("settings").classList.add("open"); });
+    var sc = document.querySelector("#settings .set-scroll"); if (sc) sc.scrollTop = 0;
+  }
+  function closeSettings(){
+    $("settings").classList.remove("open");
+    setTimeout(function(){ $("settings").hidden = true; }, 300);
+  }
+  function renderSettings(){
+    var sc = document.querySelector("#settings .set-scroll");
+    var keep = sc ? sc.scrollTop : 0;
+    var todayIso = ymd(new Date());
+    var html = setDraft.map(function(it, idx){
+      var d = isoToDate(it.iso);
+      var sel = it.iso;
+      var mc = it.mcur || it.iso.slice(0, 7);
+      var first = isoToDate(mc + "-01");
+      var monName = ["January","February","March","April","May","June","July","August","September","October","November","December"][first.getMonth()];
+      var nav = '<div class="set-calnav"><button type="button" data-nav="-" data-i="' + idx + '" aria-label="Previous month">\u2039</button>' +
+        '<b>' + monName + ' ' + first.getFullYear() + '</b>' +
+        '<button type="button" data-nav="+" data-i="' + idx + '" aria-label="Next month">\u203a</button></div>';
+      var grid = "";
+      ["S","M","T","W","T","F","S"].forEach(function(w){ grid += '<div class="set-dow">' + w + '</div>'; });
+      for (var i = 0; i < first.getDay(); i++) grid += '<div class="set-day"></div>';
+      var dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      for (var day = 1; day <= dim; day++){
+        var iso = mc + "-" + (day < 10 ? "0" : "") + day;
+        grid += '<button type="button" class="set-day in' + (iso === sel ? " on" : "") +
+                '" data-i="' + idx + '" data-iso="' + iso + '">' + day + '</button>';
+      }
+      var preview = stampOf({ day: 0, base: it.iso, h: clockFromHM(it.time) });
+      var t = it.time.split(":");
+      return '<div class="set-mail">' +
+        '<div class="set-mail-top">' +
+          '<div class="disc" style="background:' + avatarColor(it.from) + '">' +
+            (it.avatar ? '<img src="' + esc(it.avatar) + '" alt="">' : initials(it.from)) + '</div>' +
+          '<div class="set-mail-txt"><div class="set-from">' + esc(it.from) + '</div>' +
+          '<div class="set-subj">' + esc(it.subj) + '</div></div>' +
+          '<div class="set-when">' + esc(shortDate(d)) + ' · ' + esc(clockFromHM(it.time)) + '</div>' +
+        '</div>' +
+        '<div class="set-picker">' +
+          '<div class="set-preview">Inbox will show <span class="set-chip">' + esc(preview) + '</span>' +
+            (it.iso === todayIso ? ' <span>· today</span>' : '') + '</div>' +
+          '<div class="set-quick">' +
+            '<button type="button" data-quick="0" data-i="' + idx + '"' + (it.iso === todayIso ? ' class="on"' : '') + '>Today</button>' +
+            '<button type="button" data-quick="1" data-i="' + idx + '"' + (it.iso === ymd(new Date(Date.now() - 864e5)) ? ' class="on"' : '') + '>Yesterday</button>' +
+            '<button type="button" data-quick="2" data-i="' + idx + '"' + (it.iso === ymd(new Date(Date.now() - 1728e5)) ? ' class="on"' : '') + '>2 days ago</button>' +
+          '</div>' + nav + '<div class="set-grid">' + grid + '</div>' +
+          '<div class="set-row"><label>Time</label><div class="set-time">' +
+            '<input type="number" min="1" max="12" value="' + (+t[0] % 12 || 12) + '" data-i="' + idx + '" data-f="h">' +
+            '<select data-i="' + idx + '" data-f="m">' +
+              [0,5,10,15,20,25,30,35,40,45,50,55].map(function(mm){
+                mm = (mm < 10 ? "0" : "") + mm;
+                return '<option value="' + mm + '"' + (mm === t[1] ? ' selected' : '') + '>' + mm + '</option>';
+              }).join("") +
+            '</select>' +
+            '<select data-i="' + idx + '" data-f="ap">' +
+              '<option value="AM"' + (+t[0] < 12 ? ' selected' : '') + '>AM</option>' +
+              '<option value="PM"' + (+t[0] >= 12 ? ' selected' : '') + '>PM</option>' +
+            '</select>' +
+          '</div></div>' +
+          '<button type="button" class="set-reset" data-i="' + idx + '">Reset to the real date</button>' +
+        '</div></div>';
+    }).join("");
+    $("setMails").innerHTML = html;
+    if (sc) sc.scrollTop = keep;
+
+    Array.prototype.forEach.call($("setMails").querySelectorAll("[data-nav]"), function(b){
+      b.onclick = function(){
+        var it = setDraft[+b.dataset.i];
+        var first = isoToDate((it.mcur || it.iso.slice(0, 7)) + "-01");
+        first.setMonth(first.getMonth() + (b.dataset.nav === "+" ? 1 : -1));
+        it.mcur = ymd(first).slice(0, 7);
+        renderSettings();
+      };
+    });
+    Array.prototype.forEach.call($("setMails").querySelectorAll("[data-quick]"), function(b){
+      b.onclick = function(){
+        var it = setDraft[+b.dataset.i];
+        var back = +b.dataset.quick;
+        var d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - back);
+        it.iso = ymd(d); it.mcur = it.iso.slice(0, 7);
+        renderSettings();
+      };
+    });
+    Array.prototype.forEach.call($("setMails").querySelectorAll(".set-day[data-iso]"), function(b){
+      b.onclick = function(){
+        var it = setDraft[+b.dataset.i];
+        it.iso = b.dataset.iso;
+        it.mcur = it.iso.slice(0, 7);
+        var y = sc.scrollTop;
+        renderSettings();
+        sc.scrollTop = y;
+      };
+    });
+    Array.prototype.forEach.call($("setMails").querySelectorAll(".set-time [data-f]"), function(el){
+      el.onchange = function(){
+        var it = setDraft[+el.dataset.i];
+        var t = it.time.split(":");
+        var h24 = +t[0] || 0, mm = t[1] || "00";
+        var pm = h24 >= 12, h12 = h24 % 12 || 12;
+        if (el.dataset.f === "h")  h12 = Math.min(12, Math.max(1, parseInt(el.value, 10) || 12));
+        if (el.dataset.f === "m")  mm = el.value;
+        if (el.dataset.f === "ap") pm = (el.value === "PM");
+        h24 = (h12 % 12) + (pm ? 12 : 0);
+        it.time = (h24 < 10 ? "0" : "") + h24 + ":" + mm;
+        renderSettings();
+      };
+    });
+    Array.prototype.forEach.call($("setMails").querySelectorAll(".set-reset"), function(b){
+      b.onclick = function(){
+        var it = setDraft[+b.dataset.i];
+        var m = state.mails.find(function(x){ return x.id === it.id; });
+        var real = (m && typeof m.realBase === "string") ? m.realBase : (m && m.seedBase) || it.iso;
+        var d = isoToDate(real);
+        it.iso = real;
+        it.time = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":" + (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
+        renderSettings();
+      };
+    });
+  }
+  function saveSettings(){
+    if (!setDraft) return;
+    setDraft.forEach(function(it){
+      var m = state.mails.find(function(x){ return x.id === it.id; });
+      if (!m) return;
+      if (typeof m.realBase !== "string") m.realBase = m.base || it.iso;
+      m.base = it.iso;                      // the date the user picked
+      m.day = 0;
+      m.h = clockFromHM(it.time);
+      m.time = m.h;
+      if (m.thread && m.thread.length){
+        var last = m.thread[m.thread.length - 1];
+        last.base = it.iso; last.h = m.h; last.time = m.h; last.day = 0;
+      }
+    });
+    save(); renderList();
+    if (typeof openId === "number" && document.getElementById("detail").classList.contains("open")) renderDetail();
+    toast("Mail dates updated");
+    closeSettings();
   }
 
   function openDrawer(){ $("drawer").classList.add("open"); $("scrim").classList.add("open"); }
@@ -1219,7 +1489,12 @@
       '<div class="n">'+esc(msg.fromName || msg.from)+'</div><div class="e">'+esc(msg.email||"")+'</div></div></div>';
     if (to) rows += '<div class="drow"><div class="lbl">To</div><div class="val">'+to+'</div></div>';
     if (cc) rows += '<div class="drow"><div class="lbl">cc</div><div class="val">'+cc+'</div></div>';
-    var _md = (typeof msg.day === "number") ? mailDate(msg) : null;
+    var _mSrc = Object.assign({}, msg, {
+      day: (typeof msg.day === "number") ? msg.day : ((typeof m.day === "number") ? m.day : null),
+      h: msg.h || m.h,
+      base: msg.base || m.base
+    });
+    var _md = (typeof _mSrc.day === "number") ? mailDate(_mSrc) : null;
     var _dateTxt = _md ? longDate(_md) : msg.date;
     if (_dateTxt) rows += '<div class="drow"><div class="lbl">Date</div><div class="val"><span class="e">'+esc(_dateTxt)+'</span></div></div>';
     rows += '<div class="enc"><div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5.5A1.5 1.5 0 0 0 4 10.5v9A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 18.5 9H17Zm-8 0V7a3 3 0 0 1 6 0v2H9Z"></path></svg></div>'+
@@ -1600,6 +1875,9 @@
   $("scrim").onclick = closeDrawer;
   $("avatar").onclick = openAccount;
   $("accountDone").onclick = closeAccount;
+  $("setBackBtn").onclick = closeSettings;
+  $("setCancel").onclick = closeSettings;
+  $("setSave").onclick = saveSettings;
   $("accountExpand").onclick = function(){ setAccountList($("accountExpand").getAttribute("aria-expanded") !== "true"); };
   $("accountMore").onclick = function(){ setAccountList($("accountExpand").getAttribute("aria-expanded") !== "true"); };
   $("accountIdentity").onclick = toggleAccountDetails;
@@ -1652,7 +1930,7 @@
   // Offline support + auto-update. GitHub Pages caches HTML for ~10 minutes,
   // so instead of asking the user to force-quit the Home Screen app we version
   // the document with the build stamp and reload once when a new build lands.
-  var BUILD = "gmail-m3-v32";
+  var BUILD = "gmail-m3-v33";
   // Mark this build as seen so the very first install does not bounce.
   try { if (!localStorage.getItem("gmail_build_seen")) localStorage.setItem("gmail_build_seen", BUILD); } catch(e){}
   // build.txt is fetched with a unique query on every launch, so a stale
